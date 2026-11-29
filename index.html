@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Réveillon 2027 · Pessoal</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#601222">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Réveillon 2027">
+  <link rel="icon" href="assets/favicon.png?v=1" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icone-180.png?v=1">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/marca.css?v=1">
+  <link rel="stylesheet" href="css/styles.css?v=1">
+  <script src="js/theme.js?v=1"></script>
+</head>
+<body>
+
+  <!-- ───────── Login ───────── -->
+  <main id="tela-login" class="login" hidden>
+    <form id="form-login" class="login-caixa" novalidate>
+      <span class="marca-texto">Ana Laura</span>
+      <h1>Réveillon 2027</h1>
+      <label class="rotulo">Usuário
+        <input id="login-usuario" class="campo" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      </label>
+      <label class="rotulo">Senha
+        <input id="login-senha" class="campo" type="password" autocomplete="current-password" required>
+      </label>
+      <button id="login-botao" class="botao botao-primario botao-largo" type="submit">Entrar</button>
+      <p id="login-aviso" class="aviso-erro" hidden></p>
+      <button class="botao-fantasma login-tema" type="button" data-acao="alternar-tema" aria-label="Alternar tema">
+        <span class="icone-sol" aria-hidden="true">☀</span><span class="icone-lua" aria-hidden="true">☾</span>
+      </button>
+    </form>
+  </main>
+
+  <!-- ───────── Aplicação ───────── -->
+  <div id="tela-app" class="app" hidden>
+    <aside class="menu" aria-label="Menu principal">
+      <div class="menu-logo">
+        <span class="marca-texto">Ana Laura</span>
+        <span class="marca-texto marca-simbolo">A</span>
+      </div>
+      <nav class="menu-itens">
+        <a href="#/registros" data-rota="registros" class="menu-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6M10 8h2"/></svg>
+          <span>Registros</span>
+        </a>
+        <a href="#/historico" data-rota="historico" class="menu-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          <span>Histórico</span>
+        </a>
+      </nav>
+      <div class="menu-rodape">
+        <span class="avatar" id="menu-avatar" aria-hidden="true"></span>
+        <div class="menu-usuario">
+          <strong id="menu-nome"></strong>
+          <button type="button" class="link-claro" data-acao="sair">Sair</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="principal">
+      <header class="topo">
+        <h1 id="topo-titulo"></h1>
+        <div class="topo-acoes">
+          <button class="botao-icone" type="button" data-acao="atualizar" aria-label="Recarregar dados" title="Recarregar dados">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+          </button>
+          <button class="botao-icone" type="button" data-acao="alternar-tema" aria-label="Alternar tema">
+            <span class="icone-sol" aria-hidden="true">☀</span><span class="icone-lua" aria-hidden="true">☾</span>
+          </button>
+          <span class="topo-usuario">
+            <span class="avatar avatar-pequeno" id="topo-avatar" aria-hidden="true"></span>
+            <span id="topo-nome"></span>
+          </span>
+          <button class="botao botao-secundario botao-sair" type="button" data-acao="sair">Sair</button>
+        </div>
+      </header>
+
+      <main class="conteudo">
+        <section id="vista-registros" class="vista" hidden></section>
+        <section id="vista-historico" class="vista" hidden></section>
+      </main>
+    </div>
+
+    <nav class="menu-inferior" aria-label="Menu">
+      <a href="#/registros" data-rota="registros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6M10 8h2"/></svg><span>Registros</span></a>
+      <a href="#/historico" data-rota="historico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Histórico</span></a>
+    </nav>
+  </div>
+
+  <!-- ───────── Modal genérico ───────── -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-fundo" data-acao="fechar-modal"></div>
+    <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <header class="modal-topo">
+        <h2 id="modal-titulo"></h2>
+        <button class="botao-icone" type="button" data-acao="fechar-modal" aria-label="Fechar">✕</button>
+      </header>
+      <div id="modal-corpo" class="modal-corpo"></div>
+    </div>
+  </div>
+
+  <div id="dialogo-confirma" class="modal modal-confirma" hidden>
+    <div class="modal-fundo"></div>
+    <div class="modal-caixa" role="alertdialog" aria-modal="true"></div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- Ao mudar um arquivo, suba o ?v= dele: o celular guarda a versão velha em cache. -->
+  <script src="js/config.js?v=1"></script>
+  <script src="js/utils.js?v=1"></script>
+  <script src="js/api.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+  <script src="js/registros.js?v=1"></script>
+</body>
+</html>
