@@ -10,7 +10,7 @@
  *  - Datas e ids ficam em colunas de texto ("@") para o Sheets não converter.
  *
  * Arquivos: Code.gs (roteamento + utilitários) · Auth.gs (login) · Db.gs (leitura/escrita)
- *           Registros.gs (exemplo de entidade — renomeie/duplique) · Setup.gs (instalação)
+ *           Entidades.gs (as 5 listas) · Festa.gs (ajustes, cálculo, carga) · Setup.gs (instalação)
  */
 
 // Deixe vazio quando o script estiver vinculado à planilha (Extensões → Apps Script).
@@ -19,7 +19,12 @@ var SPREADSHEET_ID = '';
 var FUSO = 'America/Sao_Paulo';
 var NOME_SISTEMA = 'Réveillon 2027';
 
-var ABA_REGISTROS = 'db_registros';
+var ABA_CONVIDADOS = 'db_convidados';
+var ABA_PAGAMENTOS = 'db_pagamentos';
+var ABA_COMIDAS = 'db_comidas';
+var ABA_BEBIDAS = 'db_bebidas';
+var ABA_DECORACAO = 'db_decoracao';
+var ABA_CONFIG = 'db_config';
 var ABA_USUARIOS = 'db_usuarios';
 var ABA_LOG = 'db_log';
 
@@ -35,9 +40,10 @@ var ESPERA_LOCK_MS = 20000;
 // de outros arquivos só podem ser referenciadas na hora da chamada.
 function acoes_() {
   return {
-    listRegistros:   { fn: acaoListRegistros },
-    saveRegistro:    { fn: acaoSaveRegistro, escrita: true },
-    deleteRegistro:  { fn: acaoDeleteRegistro, escrita: true },
+    listTudo:        { fn: acaoListTudo },
+    salvar:          { fn: acaoSalvar, escrita: true },
+    excluir:         { fn: acaoExcluir, escrita: true },
+    saveConfig:      { fn: acaoSaveConfig, escrita: true },
     listLog:         { fn: acaoListLog }
   };
 }
@@ -156,6 +162,9 @@ function dataIso_(valor) {
     if (!br) return '';
     m = [null, br[3], ('0' + br[2]).slice(-2), ('0' + br[1]).slice(-2)];
   }
+  var a = +m[1], me = +m[2], d = +m[3];
+  var teste = new Date(Date.UTC(a, me - 1, d));
+  if (me < 1 || me > 12 || teste.getUTCDate() !== d || teste.getUTCMonth() !== me - 1) return '';
   return m[1] + '-' + m[2] + '-' + m[3];
 }
 

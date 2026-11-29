@@ -18,7 +18,7 @@ function onOpen() {
 }
 
 function abasDoSistema_() {
-  return [ABA_REGISTROS, ABA_USUARIOS, ABA_LOG];
+  return [ABA_CONVIDADOS, ABA_PAGAMENTOS, ABA_COMIDAS, ABA_BEBIDAS, ABA_DECORACAO, ABA_CONFIG, ABA_USUARIOS, ABA_LOG];
 }
 
 function setupPlanilha() {
@@ -28,6 +28,7 @@ function setupPlanilha() {
     if (!ss.getSheetByName(nome)) { criarAba_(ss, nome); criadas.push(nome); }
     else completarColunas_(ss.getSheetByName(nome), nome);
   });
+  semearConfig_();
   registrarLog_('sistema', 'setup', 'planilha', '', 'Abas criadas: ' + (criadas.join(', ') || 'nenhuma'));
   var msg = 'Pronto. Abas criadas: ' + (criadas.join(', ') || 'nenhuma') +
     '. Agora cadastre os usuários pelo menu ' + NOME_SISTEMA + '.';

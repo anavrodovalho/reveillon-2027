@@ -5,12 +5,16 @@
  * Para criar uma tela nova:
  *   1. index.html: item no menu lateral e no menu inferior (data-rota="x") + <section id="vista-x" class="vista" hidden>.
  *   2. Aqui: ROTAS.x = { titulo: '...', mostrar: (param) => objeto.mostrar(param) }.
- *   3. Um arquivo js/x.js com o objeto da tela (veja js/registros.js) e o <script> no index.html.
+ *   3. Um arquivo js/x.js com o objeto da tela (veja js/convidados.js) e o <script> no index.html.
  */
 
-const ROTA_INICIAL = 'registros';
+const ROTA_INICIAL = 'painel';
 const ROTAS = {
-  registros: { titulo: 'Registros', mostrar: (p) => telaRegistros.mostrar(p) },
+  painel: { titulo: 'Painel', mostrar: () => telaPainel.mostrar() },
+  convidados: { titulo: 'Convidados', mostrar: () => telaConvidados.mostrar() },
+  gastos: { titulo: 'Gastos', mostrar: (p) => telaGastos.mostrar(p) },
+  relatorio: { titulo: 'Relatório', mostrar: () => telaRelatorio.mostrar() },
+  ajustes: { titulo: 'Ajustes', mostrar: () => telaAjustes.mostrar() },
   historico: { titulo: 'Histórico', mostrar: () => telaHistorico.mostrar() },
 };
 
@@ -33,7 +37,7 @@ const app = {
     const acao = alvo.dataset.acao;
     if (acao === 'sair') this.sair();
     else if (acao === 'fechar-modal') fecharModal();
-    else if (acao === 'atualizar') this.navegar();
+    else if (acao === 'atualizar') { dados.limpar(); this.navegar(); }
   },
 
   mostrarLogin() {
@@ -79,6 +83,7 @@ const app = {
   async sair() {
     try { await api('logout'); } catch (e) { /* o token some de qualquer jeito */ }
     sessao.limpar();
+    dados.limpar();
     fecharModal();
     this.mostrarLogin();
   },

@@ -5,11 +5,13 @@
 
 function cabecalhos_(nome) {
   switch (nome) {
-    // Exemplo de entidade. Ao criar a sua, troque os campos e mantenha o bloco de auditoria no fim.
-    case ABA_REGISTROS: return [
-      'id', 'data', 'titulo', 'categoria', 'valor', 'status', 'observacao',
-      'ativo', 'criado_em', 'criado_por', 'atualizado_em', 'atualizado_por'
-    ];
+    // Os campos de cada lista estão em Entidades.gs; o bloco de auditoria fica no fim.
+    case ABA_CONVIDADOS: return ['id', 'nome', 'telefone', 'acompanhantes', 'status', 'valor_pessoa', 'restricao', 'observacao', 'ativo', 'criado_em', 'criado_por', 'atualizado_em', 'atualizado_por'];
+    case ABA_PAGAMENTOS: return ['id', 'convidado_id', 'data', 'valor', 'forma', 'observacao', 'ativo', 'criado_em', 'criado_por', 'atualizado_em', 'atualizado_por'];
+    case ABA_COMIDAS: return ['id', 'item', 'fornecedor', 'contato', 'quantidade', 'unidade', 'valor_unitario', 'valor_pago', 'data_entrega', 'status', 'observacao', 'ativo', 'criado_em', 'criado_por', 'atualizado_em', 'atualizado_por'];
+    case ABA_BEBIDAS: return ['id', 'item', 'tipo', 'quantidade', 'unidade', 'valor_unitario', 'local', 'responsavel', 'status', 'observacao', 'ativo', 'criado_em', 'criado_por', 'atualizado_em', 'atualizado_por'];
+    case ABA_DECORACAO: return ['id', 'item', 'categoria', 'quantidade', 'valor_unitario', 'local', 'responsavel', 'status', 'observacao', 'ativo', 'criado_em', 'criado_por', 'atualizado_em', 'atualizado_por'];
+    case ABA_CONFIG: return ['chave', 'valor'];
     case ABA_USUARIOS: return ['usuario', 'nome', 'senha_hash', 'perfil', 'ativo'];
     case ABA_LOG: return ['data_hora', 'usuario', 'acao', 'entidade', 'registro_id', 'resumo_alteracao'];
     default: throw new Error('Aba desconhecida: ' + nome);
@@ -19,7 +21,12 @@ function cabecalhos_(nome) {
 // Colunas de texto puro (formato "@"): datas, CPF, telefone e ids não podem ser convertidos pelo Sheets.
 function colunasTexto_(nome) {
   switch (nome) {
-    case ABA_REGISTROS: return ['id', 'data', 'criado_em', 'atualizado_em'];
+    case ABA_CONVIDADOS: return ['id', 'telefone', 'criado_em', 'atualizado_em'];
+    case ABA_PAGAMENTOS: return ['id', 'convidado_id', 'data', 'criado_em', 'atualizado_em'];
+    case ABA_COMIDAS: return ['id', 'contato', 'data_entrega', 'criado_em', 'atualizado_em'];
+    case ABA_BEBIDAS: return ['id', 'criado_em', 'atualizado_em'];
+    case ABA_DECORACAO: return ['id', 'criado_em', 'atualizado_em'];
+    case ABA_CONFIG: return ['chave', 'valor'];
     case ABA_USUARIOS: return ['usuario', 'senha_hash'];
     case ABA_LOG: return ['data_hora', 'registro_id'];
     default: return [];

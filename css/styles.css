@@ -518,10 +518,10 @@ select.campo { appearance: auto; }
 @media (max-width: 1000px) {
   .cards-resumo.cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-/* Menu inferior com 6 itens no celular: rótulos menores. */
+/* Menu inferior com 5 itens no celular. */
 @media (max-width: 768px) {
-  .menu-inferior { grid-template-columns: repeat(6, 1fr); }
-  .menu-inferior a { font-size: 10px; padding: 6px 1px; letter-spacing: -.1px; }
+  .menu-inferior { grid-template-columns: repeat(5, 1fr); }
+  .menu-inferior a { font-size: 10.5px; padding: 6px 1px; }
   .menu-inferior svg { width: 19px; height: 19px; }
 }
 .secao-titulo { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; color: var(--texto-2); margin: 4px 0 10px; }
@@ -537,3 +537,60 @@ select.campo { appearance: auto; }
 
 /* Tabela larga rola dentro do cartão, nunca a página inteira (iPhone). */
 .principal, .conteudo, .vista, .cartao { min-width: 0; }
+
+/* ───────────── Réveillon ───────────── */
+.painel-cabecalho { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.painel-cabecalho h2 { margin: 0; font-size: 22px; }
+.painel-cabecalho .nota { margin: 2px 0 0; }
+.contagem { display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 999px; background: var(--primario); color: var(--primario-texto, #fff); font-weight: 600; font-size: 14px; white-space: nowrap; }
+.barra-marca { background: var(--primario); }
+.lista-barras a.rotulo-linha { color: var(--texto); }
+
+.abas { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.aba { display: inline-flex; align-items: baseline; gap: 6px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--borda); background: var(--superficie, var(--cartao)); color: var(--texto); font-weight: 500; font-size: 14px; }
+.aba small { color: var(--texto-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.aba:hover { text-decoration: none; border-color: var(--primario); }
+.aba.ativa { background: var(--primario); border-color: var(--primario); color: var(--primario-texto, #fff); }
+.aba.ativa small { color: inherit; opacity: .85; }
+
+.rotulo-check { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--texto-2); cursor: pointer; }
+.previa-mensagem { background: var(--fundo); border: 1px dashed var(--borda); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+.previa-mensagem p { margin: 4px 0 0; white-space: pre-wrap; font-size: 14px; }
+code { font-size: 12.5px; background: var(--neutro-fundo); padding: 1px 5px; border-radius: 4px; }
+.negativo { color: var(--vermelho-texto); }
+.positivo { color: var(--verde-texto); }
+
+/* Relatório (tela e impressão) */
+.relatorio h3 { display: flex; justify-content: space-between; gap: 10px; font-size: 16px; margin: 22px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--borda); }
+.relatorio h3 span { font-variant-numeric: tabular-nums; color: var(--texto-2); font-weight: 600; }
+.relatorio-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.relatorio-topo h2 { margin: 0; }
+.relatorio-topo p { margin: 2px 0 0; }
+.relatorio-resumo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.relatorio-resumo div { background: var(--fundo); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.relatorio-resumo span { font-size: 12px; color: var(--texto-2); }
+.relatorio-resumo strong { font-size: 17px; font-variant-numeric: tabular-nums; }
+.relatorio-resumo small { font-size: 12px; color: var(--texto-2); }
+.tabela-relatorio { width: 100%; font-size: 13.5px; }
+.tabela-relatorio td small { color: var(--texto-2); }
+.tabela-relatorio tfoot td { font-weight: 700; border-top: 2px solid var(--borda); }
+.tabela-relatorio tr.cancelado td { text-decoration: line-through; color: var(--texto-2); }
+.relatorio { overflow-x: auto; }
+@media (max-width: 768px) {
+  .relatorio-resumo { grid-template-columns: 1fr 1fr; }
+  .tabela-relatorio { font-size: 12px; }
+  .tabela-relatorio th, .tabela-relatorio td { padding: 6px 4px; }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  :root { color-scheme: light; }
+  body, .app, .principal, .conteudo { background: #fff !important; color: #111 !important; }
+  .menu, .topo, .menu-inferior, .nao-imprimir, .toasts, .modal, button { display: none !important; }
+  .conteudo { padding: 0 !important; max-width: none !important; }
+  .cartao { box-shadow: none !important; border: 0 !important; padding: 0 !important; background: #fff !important; }
+  .relatorio-resumo div { background: #f3f3f3 !important; }
+  .tabela-relatorio th, .tabela-relatorio td { color: #111 !important; border-color: #ccc !important; }
+  .relatorio h3 { break-after: avoid; }
+  .tabela-relatorio tr { break-inside: avoid; }
+}
