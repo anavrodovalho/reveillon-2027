@@ -21,7 +21,7 @@
   function aplicar(tema) {
     raiz.setAttribute('data-theme', tema);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', tema === 'dark' ? '#0A0D12' : '#601222');
+    if (meta) meta.setAttribute('content', tema === 'dark' ? '#140F0C' : '#5C4033');
     document.querySelectorAll('[data-acao="alternar-tema"]').forEach((b) => {
       b.setAttribute('aria-label', tema === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro');
       b.setAttribute('title', b.getAttribute('aria-label'));

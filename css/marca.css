@@ -1,39 +1,41 @@
-/* Marca: Pessoal (Ana Laura) — bordô #601222 no claro, azul bebê #B8D7F1 no escuro; Sora nos títulos + Inter; pílulas e cantos 18px (base pendo.design).
+/* Réveillon 2027 — paleta da planilha Controle_Reveillon: marrom #5C4033, bege #F5EBDC/#E6DCCF, terracota #D9A07E; Sora nos títulos + Inter; pílulas e cantos 18px.
    Tokens usados por css/styles.css. --fonte define a família do texto. */
 
 :root {
   --fonte: Inter;
-  --marinho: #601222;
-  --dourado: #B8D7F1;
+  --marinho: #5C4033;
+  --dourado: #D9A07E;
 
-  --fundo: #F6F7F9;
-  --cartao: #FFFFFF;
-  --borda: #E6E8EC;
-  --texto: #1A1A1F;
-  --texto-2: #5F6470;
-  --menu: #601222;
+  --fundo: #F8F1E7;
+  --cartao: #FFFCF7;
+  --borda: #E6DCCF;
+  --texto: #2E211A;
+  --texto-2: #7A6658;
+  --menu: #5C4033;
   --menu-texto: #FFFFFF;
-  --menu-texto-2: rgba(255, 255, 255, 0.7);
-  --menu-hover: rgba(255, 255, 255, 0.08);
-  --primario: #601222;
+  --menu-texto-2: rgba(255, 248, 240, 0.72);
+  --menu-hover: rgba(255, 255, 255, 0.09);
+  --primario: #5C4033;
   --primario-texto: #FFFFFF;
-  --primario-hover: #7A1A2E;
-  --campo-fundo: #FFFFFF;
-  --sombra: 0 1px 2px rgba(0, 0, 0, 0.05), 0 4px 12px rgba(0, 0, 0, 0.04);
-  --grafico-previsto: #601222;
-  --grafico-recebido: #16A34A;
-  --grade: #E6E8EC;
-  --skeleton-a: #EEF0F3;
-  --skeleton-b: #F7F8FA;
-  --linha-atrasada: #FEF2F2;
-  --linha-hover: #F7F8FA;
+  --primario-hover: #6E4E3F;
+  --link: #A35F3A;
+  --barra: #C98863;
+  --campo-fundo: #FFFCF7;
+  --sombra: 0 1px 2px rgba(92, 64, 51, 0.06), 0 4px 12px rgba(92, 64, 51, 0.05);
+  --grafico-previsto: #5C4033;
+  --grafico-recebido: #5E7F45;
+  --grade: #E6DCCF;
+  --skeleton-a: #EFE5D8;
+  --skeleton-b: #F7EFE4;
+  --linha-atrasada: #FBEDE6;
+  --linha-hover: #F5EBDC;
 
-  --vermelho: #DC2626; --vermelho-fundo: #FEE2E2; --vermelho-texto: #991B1B;
-  --ambar: #D97706;    --ambar-fundo: #FEF3C7;    --ambar-texto: #92400E;
-  --verde: #16A34A;    --verde-fundo: #DCFCE7;    --verde-texto: #166534;
-  --azul: #2563EB;     --azul-fundo: #DBEAFE;     --azul-texto: #1E40AF;
-  --roxo: #7C3AED;     --roxo-fundo: #EDE9FE;     --roxo-texto: #5B21B6;
-  --neutro-fundo: #EEF0F3; --neutro-texto: #475569;
+  --vermelho: #B4472E; --vermelho-fundo: #F6DED5; --vermelho-texto: #8A321F;
+  --ambar: #C2873B;    --ambar-fundo: #F7E8CF;    --ambar-texto: #7D5418;
+  --verde: #5E7F45;    --verde-fundo: #E3ECD8;    --verde-texto: #3F5A2C;
+  --azul: #8A7563;     --azul-fundo: #EDE4D9;     --azul-texto: #5C4A3C;
+  --roxo: #C98863;     --roxo-fundo: #F5E3D7;     --roxo-texto: #8E4F2E;
+  --neutro-fundo: #EFE6DA; --neutro-texto: #6B5848;
 
   --raio: 18px;
   --raio-p: 8px;
@@ -46,35 +48,37 @@
 }
 
 [data-theme="dark"] {
-  --fundo: #0E1116;
-  --cartao: #171B22;
-  --borda: #262C36;
-  --texto: #EEF1F6;
-  --texto-2: #9AA3B2;
-  --menu: #0A0D12;
+  --fundo: #1B1511;
+  --cartao: #251D17;
+  --borda: #3A2E25;
+  --texto: #F3E9DC;
+  --texto-2: #B8A797;
+  --menu: #140F0C;
   --menu-texto: #FFFFFF;
-  --menu-texto-2: rgba(240, 240, 245, 0.65);
+  --menu-texto-2: rgba(243, 233, 220, 0.65);
   --menu-hover: rgba(255, 255, 255, 0.06);
-  --primario: #B8D7F1;
-  --primario-texto: #0E1116;
-  --primario-hover: #D2E6F7;
-  --campo-fundo: #12161C;
+  --primario: #D9A07E;
+  --primario-texto: #2A1C14;
+  --primario-hover: #E4B597;
+  --link: #E3B08F;
+  --barra: #D9A07E;
+  --campo-fundo: #1F1813;
   --sombra: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
-  --grafico-previsto: #B8D7F1;
-  --grafico-recebido: #16A34A;
-  --grade: #262C36;
-  --skeleton-a: #262C36;
-  --skeleton-b: #171B22;
-  --linha-atrasada: rgba(220, 38, 38, 0.12);
-  --linha-hover: #262C36;
+  --grafico-previsto: #D9A07E;
+  --grafico-recebido: #8FB073;
+  --grade: #3A2E25;
+  --skeleton-a: #3A2E25;
+  --skeleton-b: #251D17;
+  --linha-atrasada: rgba(180, 71, 46, 0.14);
+  --linha-hover: #2F251E;
 
-  --vermelho-fundo: rgba(220, 38, 38, 0.18); --vermelho-texto: #FCA5A5;
-  --ambar-fundo: rgba(217, 119, 6, 0.2);     --ambar-texto: #FCD34D;
-  --verde-fundo: rgba(22, 163, 74, 0.2);     --verde-texto: #86EFAC;
-  --azul-fundo: rgba(37, 99, 235, 0.22);     --azul-texto: #93C5FD;
-  --roxo-fundo: rgba(124, 58, 237, 0.22);    --roxo-texto: #C4B5FD;
-  --neutro-fundo: #262C36; --neutro-texto: #9AA3B2;
+  --vermelho: #D9694D; --vermelho-fundo: rgba(180, 71, 46, 0.22); --vermelho-texto: #F2A48F;
+  --ambar: #D9A24F;    --ambar-fundo: rgba(194, 135, 59, 0.22);   --ambar-texto: #EFC98A;
+  --verde: #8FB073;    --verde-fundo: rgba(94, 127, 69, 0.26);    --verde-texto: #B9D3A2;
+  --azul: #B8A797;     --azul-fundo: rgba(184, 167, 151, 0.16);   --azul-texto: #D9CCBF;
+  --roxo: #D9A07E;     --roxo-fundo: rgba(217, 160, 126, 0.2);    --roxo-texto: #EBC2A8;
+  --neutro-fundo: #3A2E25; --neutro-texto: #B8A797;
 }
 h1, h2, h3, .topo h1 { font-family: Sora, var(--fonte), sans-serif; }
 .botao, .pilula { border-radius: 999px; }
-.avatar { color: #601222; }
+.avatar { color: #5C4033; background: #F5EBDC; }
