@@ -172,5 +172,50 @@ teste('toda escrita vai para o histórico', () => {
   assert.ok(log.some((l) => l.acao === 'criar' && l.entidade === 'comida' && l.resumo_alteracao === 'Salgados sortidos'));
 });
 
+
+console.log('Convite (público, sem login)');
+teste('conviteInfo funciona sem token e não expõe nomes', () => {
+  const d = ok(amb.chamar('conviteInfo', {}));
+  assert.ok(typeof d.cota === 'number');
+  assert.ok('pix_chave' in d && 'pessoas_confirmadas' in d);
+  assert.ok(!JSON.stringify(d).includes('Exemplo'));
+});
+teste('ações internas continuam exigindo login', () => erro(amb.chamar('listTudo', {}), 'SESSAO'));
+teste('convidado novo é criado como Confirmado com total = pessoas × cota', () => {
+  const cota = ok(amb.chamar('conviteInfo', {})).cota;
+  const d = ok(amb.chamar('conviteConfirmar', { nome: 'Novo Convidado', telefone: '64 99111-2222', resposta: 'vou', acompanhantes: 1, acompanhantes_nomes: 'Par Fictício', restricao: 'Vegano' }));
+  assert.strictEqual(d.ja_existia, false);
+  assert.strictEqual(d.total, 2 * cota);
+  const c = tudo().convidados.find((x) => x.nome === 'Novo Convidado');
+  assert.strictEqual(c.status, 'Confirmado');
+  assert.strictEqual(c.telefone, '(64) 99111-2222');
+  assert.ok(c.observacao.includes('Par Fictício'));
+});
+teste('mesmo WhatsApp (outro formato) atualiza em vez de duplicar', () => {
+  const antes = tudo().convidados.length;
+  const d = ok(amb.chamar('conviteConfirmar', { nome: 'Outro Nome', telefone: '+55 (64) 99111-2222', resposta: 'talvez', acompanhantes: 0 }));
+  assert.strictEqual(d.ja_existia, true);
+  assert.strictEqual(d.nome, 'Novo Convidado');
+  assert.strictEqual(tudo().convidados.length, antes);
+  const c = tudo().convidados.find((x) => x.nome === 'Novo Convidado');
+  assert.strictEqual(c.status, 'Talvez');
+  assert.strictEqual(c.restricao, 'Vegano');
+});
+teste('"Não vou" zera acompanhantes e total', () => {
+  const d = ok(amb.chamar('conviteConfirmar', { nome: 'Novo Convidado', telefone: '64991112222', resposta: 'nao', acompanhantes: 3 }));
+  assert.strictEqual(d.total, 0);
+  assert.strictEqual(tudo().convidados.find((x) => x.nome === 'Novo Convidado').acompanhantes, 0);
+});
+teste('validações do convite', () => {
+  erro(amb.chamar('conviteConfirmar', { nome: 'X', telefone: '64991112222', resposta: 'vou' }), 'nome');
+  erro(amb.chamar('conviteConfirmar', { nome: 'Fulano', telefone: '123', resposta: 'vou' }), 'WhatsApp');
+  erro(amb.chamar('conviteConfirmar', { nome: 'Fulano', telefone: '64991112222', resposta: 'sim' }), 'Escolha');
+  erro(amb.chamar('conviteConfirmar', { nome: 'Fulano', telefone: '64991113333', resposta: 'vou', acompanhantes: 50 }), 'acompanhantes');
+});
+teste('resposta do convite vai para o histórico como "convite"', () => {
+  const log = ok(amb.chamar('listLog', {}, token));
+  assert.ok(log.some((l) => l.usuario === 'convite' && l.resumo_alteracao.includes('Não vai')));
+});
+
 console.log(`\n${passaram} passaram, ${falharam} falharam`);
 process.exit(falharam ? 1 : 0);

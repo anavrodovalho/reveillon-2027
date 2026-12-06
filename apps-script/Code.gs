@@ -44,7 +44,10 @@ function acoes_() {
     salvar:          { fn: acaoSalvar, escrita: true },
     excluir:         { fn: acaoExcluir, escrita: true },
     saveConfig:      { fn: acaoSaveConfig, escrita: true },
-    listLog:         { fn: acaoListLog }
+    listLog:         { fn: acaoListLog },
+    // Públicas (página do convite, sem login) — Convite.gs
+    conviteInfo:      { fn: acaoConviteInfo, publica: true },
+    conviteConfirmar: { fn: acaoConviteConfirmar, publica: true, escrita: true }
   };
 }
 
@@ -74,11 +77,14 @@ function executar_(pedido) {
   var dados = pedido.payload || {};
   if (acao === 'login') return acaoLogin(dados);
 
-  var usuario = validarSessao_(pedido.token);
-  if (acao === 'logout') return acaoLogout(pedido.token);
-
   var acoes = acoes_();
   var definicao = Object.prototype.hasOwnProperty.call(acoes, acao) ? acoes[acao] : null;
+  if (definicao && definicao.publica) {
+    return definicao.escrita ? comTrava_(function () { return definicao.fn(dados); }) : definicao.fn(dados);
+  }
+
+  var usuario = validarSessao_(pedido.token);
+  if (acao === 'logout') return acaoLogout(pedido.token);
   if (!definicao) falha_('Ação desconhecida.');
   if (definicao.admin && usuario.perfil !== 'admin') falha_('Só o administrador pode fazer isso.');
   if (!definicao.escrita) return definicao.fn(dados, usuario);

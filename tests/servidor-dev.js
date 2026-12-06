@@ -49,7 +49,7 @@ amb.rodar('criarUsuario', 'ana', 'Ana Laura', 'teste123');
 }
 
 const tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.ico': 'image/x-icon' };
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json', '.ico': 'image/x-icon' };
 
 http.createServer((req, res) => {
   if (req.method === 'POST' && req.url.startsWith('/api')) {
@@ -68,7 +68,8 @@ http.createServer((req, res) => {
     return;
   }
   const urlLimpa = decodeURIComponent(req.url.split('?')[0]);
-  const arquivo = path.join(raiz, urlLimpa === '/' ? 'index.html' : urlLimpa);
+  let arquivo = path.join(raiz, urlLimpa === '/' ? 'index.html' : urlLimpa);
+  if (urlLimpa.endsWith('/')) arquivo = path.join(arquivo, 'index.html');   // /convite/ → convite/index.html
   if (!arquivo.startsWith(raiz) || !fs.existsSync(arquivo) || fs.statSync(arquivo).isDirectory()) {
     res.writeHead(404); res.end('não encontrado'); return;
   }

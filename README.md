@@ -8,6 +8,14 @@
 
 Nenhum dado real fica no GitHub: o repositório só tem o código. Os dados ficam na planilha.
 
+## Página do convite (para os convidados)
+
+`convite/index.html` → https://anavrodovalho.github.io/reveillon-2027/convite/ — informações da festa,
+pagamento (cota e Pix vêm dos Ajustes) e confirmação de presença **sem login**. A resposta cai em
+Convidados (procura pelo WhatsApp; se não achar, cria) com a anotação "[Convite dd/mm]" na observação.
+Ações públicas: `conviteInfo` e `conviteConfirmar` (apps-script/Convite.gs). Textos fixos (programação,
+hospedagem, o que levar, combinados) ficam direto no HTML.
+
 ## Instalação (uma vez)
 
 1. **Planilha**: crie uma planilha Google (ou use a existente, já convertida para Planilhas Google — arquivo .xlsx não tem o menu Extensões).

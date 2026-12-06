@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réveillon dos Amigos 2027</title>
+<meta name="description" content="31/12/2026 a 02/01/2027 · Fazenda Karfan. Confirme sua presença e veja as informações de pagamento.">
+<meta name="theme-color" content="#1c1c1c">
+<meta name="color-scheme" content="light">
+<!-- Prévia do link no WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Réveillon dos Amigos 2027">
+<meta property="og:description" content="31/12 a 02/01 · Fazenda Karfan · Confirme sua presença aqui.">
+<meta property="og:image" content="https://anavrodovalho.github.io/reveillon-2027/convite/fazenda.jpg">
+<meta property="og:url" content="https://anavrodovalho.github.io/reveillon-2027/convite/">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Sistema: near-black + branco, um único dourado antigo (#916e27) só em filetes, foco e ornamentos;
+   oxblood (#601812) como faixa de profundidade; Caslon 400 nos títulos, Inter (no lugar da Swiss 721) em
+   rótulos e botões; cantos 0px, exceto cartões (22px). Sem sombras. */
+:root {
+  --ink: #1c1c1c;
+  --canvas: #ffffff;
+  --gold: #916e27;
+  --oxblood: #601812;
+  --muted: #646464;
+  --light: #707070;
+  --hairline: #bfbfbf;
+  --soft: #f6f4f0;
+  --error: #d0021b;
+  --serif-display: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
+  --serif: "Libre Caslon Text", Georgia, serif;
+  --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+  --gutter: 16px;
+}
+@media (min-width: 720px) { :root { --gutter: 32px; } }
+@media (min-width: 1100px) { :root { --gutter: 48px; } }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 24px; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
+.overline { font: 400 12px/16px var(--sans); letter-spacing: 1.3px; text-transform: uppercase; color: var(--light); margin: 0 0 16px; }
+.h2 { font: 400 32px/38px var(--serif-display); margin: 0 0 24px; text-transform: uppercase; }
+@media (min-width: 720px) { .h2 { font-size: 40px; line-height: 44px; } }
+.lead { font: 400 18px/27px var(--serif); margin: 0 0 24px; max-width: 620px; }
+.ornament { display: flex; align-items: center; gap: 12px; color: var(--gold); margin: 0 0 24px; }
+.ornament::before, .ornament::after { content: ""; height: 1px; width: 40px; background: var(--gold); }
+.ornament svg { width: 10px; height: 10px; }
+
+/* Botões: 0px, 13px bold, 16×32 */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 53px; padding: 16px 32px; border: 1px solid var(--ink); border-radius: 0; background: var(--ink); color: var(--canvas); font: 700 13px/16px var(--sans); letter-spacing: .6px; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.btn:hover { background: var(--muted); border-color: var(--muted); }
+.btn--ghost { background: transparent; color: var(--ink); }
+.btn--ghost:hover { background: var(--ink); color: var(--canvas); border-color: var(--ink); }
+.btn--light { background: var(--canvas); color: var(--ink); border-color: var(--canvas); }
+.btn--light:hover { background: transparent; color: var(--canvas); border-color: var(--canvas); }
+.btn--outline-light { background: transparent; color: var(--canvas); border-color: rgba(255,255,255,.8); }
+.btn--outline-light:hover { background: var(--canvas); color: var(--ink); }
+.btn[disabled] { opacity: .55; cursor: wait; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 479px) { .btns .btn { flex: 1 1 100%; } }
+
+/* Topo */
+.nav { position: sticky; top: 0; z-index: 10; background: var(--canvas); border-bottom: 1px solid var(--ink); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+@media (min-width: 720px) { .nav .wrap { height: 80px; } }
+.marca { font: 400 15px/1.1 var(--serif-display); letter-spacing: 2px; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.marca small { display: block; font: 400 10px/14px var(--sans); letter-spacing: 1.3px; color: var(--light); }
+.nav-links { display: none; gap: 32px; }
+.nav-links a { font: 700 14px/24px var(--sans); text-decoration: none; padding: 16px 0; color: var(--ink); }
+.nav-links a:hover { color: var(--muted); }
+@media (min-width: 960px) { .nav-links { display: flex; } }
+.nav .btn { min-height: 44px; padding: 12px 18px; }
+
+/* Hero */
+.hero { position: relative; background: #000; color: var(--canvas); min-height: min(88vh, 760px); display: flex; align-items: flex-end; overflow: hidden; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.15) 40%, rgba(0,0,0,.72) 100%); }
+.hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 120px; padding-bottom: 48px; }
+.hero .overline { color: rgba(255,255,255,.88); }
+.hero h1 { font: 400 40px/44px var(--serif-display); text-transform: uppercase; margin: 0 0 16px; max-width: 900px; }
+@media (min-width: 720px) { .hero h1 { font-size: 60px; line-height: 66px; } }
+.hero .hero-lead { font: 400 18px/27px var(--serif); margin: 0 0 32px; max-width: 540px; color: rgba(255,255,255,.92); }
+.contagem { display: inline-flex; align-items: baseline; gap: 10px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--gold); font: 400 12px/16px var(--sans); letter-spacing: 1.3px; text-transform: uppercase; color: rgba(255,255,255,.85); }
+.contagem strong { font: 400 32px/1 var(--serif-display); letter-spacing: 0; color: var(--canvas); }
+
+/* Seções */
+section { padding: 64px 0; }
+@media (min-width: 720px) { section { padding: 96px 0; } }
+.ink { background: var(--ink); color: var(--canvas); }
+.ink .overline { color: rgba(255,255,255,.7); }
+.oxblood { background: var(--oxblood); color: var(--canvas); }
+.oxblood .overline { color: rgba(255,255,255,.72); }
+
+/* Faixa de datas */
+.datas { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--ink); }
+@media (min-width: 720px) { .datas { grid-template-columns: repeat(3, 1fr); } }
+.data { padding: 24px 0; border-bottom: 1px solid var(--ink); }
+@media (min-width: 720px) { .data { padding: 32px 24px 32px 0; border-bottom: 0; } .data + .data { padding-left: 24px; border-left: 1px solid var(--hairline); } }
+.data .overline { margin-bottom: 8px; }
+.data b { display: block; font: 400 28px/34px var(--serif-display); font-weight: 400; }
+.data span { color: var(--muted); }
+
+/* Programação */
+.prog { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--gold); }
+.prog li { position: relative; padding: 0 0 32px 28px; }
+.prog li:last-child { padding-bottom: 0; }
+.prog li::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; background: var(--canvas); border: 1px solid var(--gold); transform: rotate(45deg); }
+.prog .quando { font: 700 12px/16px var(--sans); letter-spacing: 1.3px; text-transform: uppercase; color: var(--muted); }
+.prog h3 { font: 400 24px/30px var(--serif-display); margin: 4px 0 4px; }
+.prog p { margin: 0; color: var(--muted); max-width: 520px; }
+.prog .destaque { display: inline-block; margin-top: 8px; padding: 6px 12px; border: 1px solid var(--gold); color: var(--ink); font: 500 14px/20px var(--sans); }
+.dois { display: grid; gap: 48px; }
+@media (min-width: 900px) { .dois { grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; } }
+
+/* Local */
+.local-foto { border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.2); }
+.local-foto img { width: 100%; aspect-ratio: 1197 / 714; object-fit: cover; }
+.legenda { font: 400 12px/16px var(--sans); letter-spacing: 1.3px; text-transform: uppercase; color: rgba(255,255,255,.6); margin-top: 12px; }
+.ink .lead { color: rgba(255,255,255,.9); }
+.aviso { border-left: 1px solid var(--gold); padding: 4px 0 4px 16px; margin: 0 0 32px; color: rgba(255,255,255,.85); }
+
+/* Cartões informativos */
+.cards { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .cards { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
+.card { border: 1px solid var(--hairline); border-radius: 22px; padding: 32px 24px; background: var(--canvas); }
+@media (min-width: 720px) { .card { padding: 32px; } }
+.card .num { font: 400 12px/16px var(--sans); letter-spacing: 1.3px; color: var(--gold); margin: 0 0 12px; }
+.card h3 { font: 400 26px/32px var(--serif-display); text-transform: uppercase; margin: 0 0 16px; }
+.card p { font: 400 17px/26px var(--serif); margin: 0 0 12px; }
+.card p:last-child { margin-bottom: 0; }
+.lista { list-style: none; margin: 0; padding: 0; }
+.lista li { padding: 10px 0 10px 24px; border-top: 1px solid #ececec; position: relative; font: 400 16px/24px var(--sans); }
+.lista li:first-child { border-top: 0; padding-top: 0; }
+.lista li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 6px; height: 6px; border: 1px solid var(--gold); transform: rotate(45deg); }
+.lista li:first-child::before { top: 9px; }
+.pendente { display: inline-block; padding: 4px 12px; border-radius: 1000px; border: 1px solid var(--ink); font: 500 12px/18px var(--sans); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+
+/* Pagamento */
+.cota { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 24px 0; border-top: 1px solid rgba(255,255,255,.35); border-bottom: 1px solid rgba(255,255,255,.35); margin: 0 0 32px; }
+.cota .valor { font: 400 48px/1 var(--serif-display); }
+@media (min-width: 720px) { .cota .valor { font-size: 60px; } }
+.parcela .parte-valor { display: block; font: 400 15px/22px var(--sans); color: #fff; margin-top: 2px; }
+.cota .por { font: 400 12px/16px var(--sans); letter-spacing: 1.3px; text-transform: uppercase; color: rgba(255,255,255,.75); }
+.parcelas { display: grid; gap: 16px; margin: 0 0 32px; }
+@media (min-width: 720px) { .parcelas { grid-template-columns: 1fr 1fr; } }
+.parcela { border: 1px solid rgba(255,255,255,.35); padding: 24px; }
+.parcela .overline { margin-bottom: 8px; }
+.parcela b { display: block; font: 400 26px/32px var(--serif-display); font-weight: 400; margin-bottom: 4px; }
+.parcela span { color: rgba(255,255,255,.82); }
+.pix { border: 1px solid var(--gold); padding: 24px; }
+@media (min-width: 720px) { .pix { padding: 32px; } }
+.pix-chave { font: 400 22px/30px var(--serif); word-break: break-all; margin: 4px 0 4px; }
+.pix-nome { color: rgba(255,255,255,.8); margin: 0 0 24px; }
+.pix .overline { margin-bottom: 4px; }
+
+/* Formulário */
+.form { display: grid; gap: 24px; max-width: 720px; }
+.campo label, .campo .rotulo { display: block; font: 500 14px/20px var(--sans); margin-bottom: 8px; }
+.campo .dica { font-size: 13px; color: var(--light); font-weight: 400; }
+.campo input, .campo textarea, .campo select { width: 100%; font: 400 16px/24px var(--sans); color: var(--ink); background: var(--canvas); border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; padding: 10px 0; outline: none; }
+.campo textarea { resize: vertical; min-height: 72px; }
+.campo input:focus, .campo textarea:focus, .campo select:focus { border-bottom-color: var(--gold); box-shadow: 0 1px 0 var(--gold); }
+.campo.erro input { border-bottom-color: var(--error); }
+.linha { display: grid; gap: 24px; }
+@media (min-width: 720px) { .linha { grid-template-columns: 1fr 1fr; } }
+.opcoes { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--ink); }
+.opcoes label { margin: 0; position: relative; }
+.opcoes input { position: absolute; opacity: 0; pointer-events: none; }
+.opcoes span { display: flex; align-items: center; justify-content: center; min-height: 53px; padding: 8px; text-align: center; font: 700 13px/16px var(--sans); letter-spacing: .6px; text-transform: uppercase; cursor: pointer; border-left: 1px solid var(--ink); transition: background .15s, color .15s; }
+.opcoes label:first-child span { border-left: 0; }
+.opcoes input:checked + span { background: var(--ink); color: var(--canvas); }
+.opcoes input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: -4px; }
+.contador { display: inline-flex; border: 1px solid var(--ink); }
+.contador button { width: 53px; height: 53px; border: 0; background: var(--canvas); font: 400 24px/1 var(--sans); cursor: pointer; color: var(--ink); }
+.contador button:hover { background: var(--soft); }
+.contador output { min-width: 64px; display: flex; align-items: center; justify-content: center; font: 400 24px/1 var(--serif-display); border-left: 1px solid var(--ink); border-right: 1px solid var(--ink); }
+.total-previo { font: 400 18px/27px var(--serif); padding: 16px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+.total-previo b { font-weight: 400; font-family: var(--serif-display); font-size: 24px; }
+.msg-erro { color: var(--error); font: 500 14px/20px var(--sans); margin: 0; }
+.so-vai[hidden] { display: none; }
+
+/* Resultado */
+.resultado { max-width: 720px; border: 1px solid var(--ink); padding: 32px 24px; }
+@media (min-width: 720px) { .resultado { padding: 48px; } }
+.resultado h3 { font: 400 32px/38px var(--serif-display); text-transform: uppercase; margin: 0 0 16px; }
+.resumo { margin: 24px 0; border-top: 1px solid var(--ink); }
+.resumo div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e3e3e3; }
+.resumo dt { color: var(--muted); }
+.resumo dd { margin: 0; text-align: right; font-weight: 500; }
+.resumo .forte dd { font: 400 24px/30px var(--serif-display); }
+.copiado { font: 500 13px/16px var(--sans); color: var(--gold); min-height: 16px; margin: 8px 0 0; }
+
+/* Rodapé */
+footer { background: var(--ink); color: var(--canvas); padding: 48px 0 calc(48px + env(safe-area-inset-bottom)); }
+footer .marca { color: var(--canvas); font-size: 18px; }
+footer .marca small { color: rgba(255,255,255,.6); margin-top: 6px; }
+footer .wrap { display: grid; gap: 24px; }
+@media (min-width: 720px) { footer .wrap { grid-template-columns: 1fr auto; align-items: end; } }
+footer p { margin: 0; font: 400 12px/18px var(--sans); letter-spacing: 1.3px; text-transform: uppercase; color: rgba(255,255,255,.7); }
+footer a { color: var(--canvas); }
+
+[hidden] { display: none !important; }
+section[id], [id="t-conf"] { scroll-margin-top: 80px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="losango" viewBox="0 0 10 10"><path d="M5 0 10 5 5 10 0 5Z" fill="currentColor"/></symbol>
+  <symbol id="i-copiar" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-agenda" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="marca" href="#topo">Réveillon dos Amigos<small>2027 · Fazenda Karfan</small></a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#programacao">Programação</a>
+      <a href="#local">Local</a>
+      <a href="#informacoes">Informações</a>
+      <a href="#pagamento">Pagamento</a>
+    </nav>
+    <a class="btn" href="#confirmar">Confirmar</a>
+  </div>
+</header>
+
+<main id="topo">
+  <div class="hero">
+    <img src="fazenda.jpg" alt="Sede da Fazenda Karfan ao pôr do sol: casa de dois andares com telhado de telha e varanda" fetchpriority="high">
+    <div class="wrap">
+      <p class="overline">31 dez 2026 — 02 jan 2027</p>
+      <h1>Réveillon dos Amigos 2027</h1>
+      <p class="hero-lead">Duas noites na Fazenda Karfan para virar o ano juntos. Você é nosso convidado.</p>
+      <div class="btns">
+        <a class="btn btn--light" href="#confirmar">Confirmar presença</a>
+        <a class="btn btn--outline-light" href="#local">Como chegar</a>
+      </div>
+      <div class="contagem" id="contagem" hidden><strong id="dias">–</strong><span id="dias-rotulo">dias para a chegada</span></div>
+    </div>
+  </div>
+
+  <section aria-labelledby="t-quando">
+    <div class="wrap">
+      <p class="overline">O essencial</p>
+      <h2 class="h2" id="t-quando">Quando e onde</h2>
+      <div class="datas">
+        <div class="data"><p class="overline">Chegada</p><b>31/12 · 15h</b><span>Quinta-feira. Todos até no máximo 18h.</span></div>
+        <div class="data"><p class="overline">Festa</p><b>31/12 · 22h</b><span>Início da festa da virada.</span></div>
+        <div class="data"><p class="overline">Saída</p><b>02/01 · 15h</b><span>Sábado. Duas noites na fazenda.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programacao" aria-labelledby="t-prog" style="padding-top:0">
+    <div class="wrap dois">
+      <div>
+        <p class="overline">Programação</p>
+        <h2 class="h2" id="t-prog">Três dias, uma virada</h2>
+        <p class="lead">Chegue cedo, se acomode e aproveite a fazenda antes do pôr do sol. A festa começa às 22h.</p>
+      </div>
+      <ol class="prog">
+        <li>
+          <span class="quando">Qui · 31 dez · a partir das 15h</span>
+          <h3>Chegada</h3>
+          <p>Recepção na sede, acomodação e fim de tarde na fazenda.</p>
+          <span class="destaque">Chegue até as 18h, no máximo</span>
+        </li>
+        <li>
+          <span class="quando">Qui · 31 dez · 22h</span>
+          <h3>Início da festa</h3>
+          <p>Música, brinde e contagem regressiva.</p>
+        </li>
+        <li>
+          <span class="quando">Sex · 01 jan · 0h</span>
+          <h3>A virada</h3>
+          <p>Bem-vindo, 2027.</p>
+        </li>
+        <li>
+          <span class="quando">Sex · 01 jan</span>
+          <h3>Dia livre</h3>
+          <p>Descanso, beira d'água e a turma reunida.</p>
+        </li>
+        <li>
+          <span class="quando">Sáb · 02 jan · 15h</span>
+          <h3>Saída</h3>
+          <p>Despedida e volta para casa.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="local" class="ink" aria-labelledby="t-local">
+    <div class="wrap dois">
+      <div>
+        <p class="overline">Local</p>
+        <h2 class="h2" id="t-local">Fazenda Karfan</h2>
+        <p class="lead">A sede fica à beira d'água, cercada de árvores. Use o link abaixo no Google Maps ou no Waze para chegar.</p>
+        <p class="aviso">Chegue com a luz do dia: a chegada vai até as 18h, no máximo, para ninguém pegar estrada rural no escuro.</p>
+        <div class="btns">
+          <a class="btn btn--light" href="https://maps.app.goo.gl/9iHKU3QaQhp4ryuK7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-mapa"/></svg>Abrir no mapa</a>
+          <button class="btn btn--outline-light" type="button" id="btn-agenda"><svg aria-hidden="true"><use href="#i-agenda"/></svg>Salvar na agenda</button>
+        </div>
+      </div>
+      <figure style="margin:0">
+        <div class="local-foto"><img src="aerea.jpg" alt="Vista aérea da Fazenda Karfan: a sede entre árvores, à margem da represa" loading="lazy"></div>
+        <figcaption class="legenda">Vista aérea · a sede entre as árvores, na margem</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="informacoes" aria-labelledby="t-info">
+    <div class="wrap">
+      <div class="ornament"><svg aria-hidden="true"><use href="#losango"/></svg></div>
+      <p class="overline">Informações</p>
+      <h2 class="h2" id="t-info">Para aproveitar sem preocupação</h2>
+      <div class="cards">
+        <article class="card">
+          <p class="num">01</p>
+          <h3>Hospedagem</h3>
+          <p>Duas noites na sede da fazenda: 31/12 e 01/01.</p>
+          <p>A divisão de quartos e camas será combinada no grupo, conforme as confirmações. Se tiver colchão inflável, leve: ajuda muito.</p>
+        </article>
+        <article class="card">
+          <p class="num">02</p>
+          <h3>Cardápio</h3>
+          <span class="pendente">A definir</span>
+          <p>Estamos fechando o cardápio e avisamos no grupo assim que estiver pronto.</p>
+          <p>Tem alguma restrição alimentar? Conte para a gente na confirmação.</p>
+        </article>
+        <article class="card">
+          <p class="num">03</p>
+          <h3>O que levar</h3>
+          <ul class="lista">
+            <li>Roupa de banho e toalha de piscina</li>
+            <li>Roupa para a festa da virada</li>
+            <li>Roupa de cama, travesseiro e toalha de banho</li>
+            <li>Protetor solar, repelente e boné</li>
+            <li>Chinelo e um agasalho leve para a noite</li>
+            <li>Remédios de uso pessoal e carregador</li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="num">04</p>
+          <h3>Combinados</h3>
+          <ul class="lista">
+            <li>Cada pessoa da sua confirmação conta na cota, e acompanhante só se estiver confirmado</li>
+            <li>Pets: combine antes com a organização</li>
+            <li>Na beira d'água, criança sempre acompanhada de um adulto</li>
+            <li>Bebeu, não dirija: a ideia é ficar até o dia 02</li>
+            <li>Lixo no lugar certo: vamos deixar a fazenda como encontramos</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pagamento" class="oxblood" aria-labelledby="t-pag">
+    <div class="wrap dois">
+      <div>
+        <p class="overline">Cota e pagamento</p>
+        <h2 class="h2" id="t-pag">Como pagar</h2>
+        <p class="lead" style="color:rgba(255,255,255,.9)">O valor é por pessoa e cobre a organização da festa. Pague em duas partes pelo Pix e mande o comprovante no WhatsApp.</p>
+      </div>
+      <div>
+        <div class="cota"><span class="valor" id="cota-valor">R$ –</span><span class="por">por pessoa</span></div>
+        <div class="parcelas">
+          <div class="parcela"><p class="overline">1ª parte · até 15/12</p><b>50% da cota<span class="parte-valor"></span></b><span>É o que confirma sua presença.</span></div>
+          <div class="parcela"><p class="overline">2ª parte · até 25/12</p><b>50% restante<span class="parte-valor"></span></b><span>Quita a sua cota.</span></div>
+        </div>
+        <div class="pix">
+          <p class="overline">Chave Pix</p>
+          <p class="pix-chave" id="pix-chave">Carregando…</p>
+          <p class="pix-nome" id="pix-nome"></p>
+          <div class="btns">
+            <button class="btn btn--light" type="button" data-copiar-pix><svg aria-hidden="true"><use href="#i-copiar"/></svg>Copiar chave Pix</button>
+            <a class="btn btn--outline-light" id="zap-comprovante" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Enviar comprovante</a>
+          </div>
+          <p class="copiado" data-copiado aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="confirmar" aria-labelledby="t-conf">
+    <div class="wrap">
+      <div class="ornament"><svg aria-hidden="true"><use href="#losango"/></svg></div>
+      <p class="overline">Confirmação de presença</p>
+      <h2 class="h2" id="t-conf">Você vem?</h2>
+      <p class="lead">Responda até 15/12. Se mudar de ideia, é só responder de novo com o mesmo WhatsApp que a gente atualiza. <span id="ja-confirmados"></span></p>
+
+      <form class="form" id="form" novalidate>
+        <div class="linha">
+          <div class="campo" id="c-nome">
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" autocomplete="name" maxlength="120" required>
+          </div>
+          <div class="campo" id="c-tel">
+            <label for="telefone">WhatsApp <span class="dica">com DDD</span></label>
+            <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(64) 99999-0000" maxlength="20" required>
+          </div>
+        </div>
+
+        <div class="campo" role="radiogroup" aria-labelledby="r-resp">
+          <span class="rotulo" id="r-resp">Sua resposta</span>
+          <div class="opcoes">
+            <label><input type="radio" name="resposta" value="vou" checked><span>Vou</span></label>
+            <label><input type="radio" name="resposta" value="talvez"><span>Talvez</span></label>
+            <label><input type="radio" name="resposta" value="nao"><span>Não vou</span></label>
+          </div>
+        </div>
+
+        <div class="so-vai" id="bloco-vai">
+          <div class="form">
+            <div class="campo">
+              <span class="rotulo" id="r-acomp">Acompanhantes <span class="dica">além de você</span></span>
+              <div class="contador" role="group" aria-labelledby="r-acomp">
+                <button type="button" data-acomp="-1" aria-label="Menos um acompanhante">−</button>
+                <output id="acomp" aria-live="polite">0</output>
+                <button type="button" data-acomp="1" aria-label="Mais um acompanhante">+</button>
+              </div>
+            </div>
+            <div class="campo" id="c-nomes" hidden>
+              <label for="acompanhantes_nomes">Nome dos acompanhantes</label>
+              <input id="acompanhantes_nomes" maxlength="300" placeholder="Ex.: João Silva, Maria Silva">
+            </div>
+            <div class="campo">
+              <label for="restricao">Restrição alimentar <span class="dica">opcional</span></label>
+              <input id="restricao" maxlength="120" placeholder="Ex.: vegetariana, sem lactose">
+            </div>
+            <div class="total-previo" id="total-previo" hidden></div>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="recado">Recado para a organização <span class="dica">opcional</span></label>
+          <textarea id="recado" maxlength="500"></textarea>
+        </div>
+
+        <p class="msg-erro" id="erro" role="alert" hidden></p>
+        <div class="btns"><button class="btn" type="submit" id="enviar">Enviar resposta</button></div>
+      </form>
+
+      <div class="resultado" id="resultado" hidden tabindex="-1" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="marca">Réveillon dos Amigos<small>31.12.2026 — 02.01.2027 · Fazenda Karfan</small></span>
+    <p>Dúvidas? <a href="https://wa.me/5564992332760" target="_blank" rel="noopener">WhatsApp (64) 99233-2760</a></p>
+  </div>
+</footer>
+
+<script src="../js/config.js"></script>
+<script>
+'use strict';
+(function () {
+  var ZAP = '5564992332760';
+  var MAPA = 'https://maps.app.goo.gl/9iHKU3QaQhp4ryuK7';
+  var CHEGADA = new Date('2026-12-31T15:00:00-03:00');
+  var CHAVE_LOCAL = 'reveillon2027_convite';
+  var info = { cota: null, pix_chave: '', pix_nome: '' };
+  var acomp = 0;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var reais = function (n) { return (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+
+  function api(action, payload) {
+    if (!window.API_URL) return Promise.reject(new Error('Sistema fora do ar. Avise a organização pelo WhatsApp.'));
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var t = ctrl ? setTimeout(function () { ctrl.abort(); }, 45000) : null;
+    return fetch(window.API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // sem preflight de CORS
+      body: JSON.stringify({ action: action, payload: payload || {} }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) { return r.json(); }).then(function (r) {
+      if (t) clearTimeout(t);
+      if (!r.ok) throw new Error(r.error || 'Não deu certo. Tente de novo.');
+      return r.data;
+    }, function (e) {
+      if (t) clearTimeout(t);
+      throw new Error(e && e.message && e.message.indexOf('Não') === 0 ? e.message : 'Sem conexão com o sistema. Confira a internet e tente de novo.');
+    });
+  }
+
+  // Contagem regressiva até a chegada
+  (function () {
+    var ms = CHEGADA - new Date();
+    if (ms <= 0) return;
+    var d = Math.ceil(ms / 86400000);
+    $('dias').textContent = d;
+    $('dias-rotulo').textContent = d === 1 ? 'dia para a chegada' : 'dias para a chegada';
+    $('contagem').hidden = false;
+  })();
+
+  // WhatsApp
+  function linkZap(texto) { return 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(texto); }
+  $('zap-comprovante').href = linkZap('Oi! Segue o comprovante do Pix do Réveillon dos Amigos 2027.');
+
+  // Cota e Pix (dos Ajustes do sistema)
+  function mostrarInfo() {
+    $('cota-valor').textContent = info.cota ? reais(info.cota) : 'R$ –';
+    document.querySelectorAll('.parte-valor').forEach(function (el) {
+      el.textContent = info.cota ? reais(info.cota / 2) + ' por pessoa' : '';
+    });
+    $('pix-chave').textContent = info.pix_chave || 'Em breve';
+    $('pix-nome').textContent = info.pix_nome ? 'Favorecido: ' + info.pix_nome : '';
+    document.querySelectorAll('[data-copiar-pix]').forEach(function (b) { b.disabled = !info.pix_chave; });
+    atualizarPrevia();
+  }
+  api('conviteInfo').then(function (d) {
+    info = d;
+    if (d.pessoas_confirmadas > 1) $('ja-confirmados').textContent = 'Já são ' + d.pessoas_confirmadas + ' pessoas confirmadas.';
+    mostrarInfo();
+  }).catch(function () {
+    $('pix-chave').textContent = 'Não carregou. Peça a chave no WhatsApp.';
+  });
+
+  // Copiar chave Pix
+  function copiar(texto, aviso) {
+    function ok() { if (aviso) { aviso.textContent = 'Chave Pix copiada.'; setTimeout(function () { aviso.textContent = ''; }, 3000); } }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(texto).then(ok, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = texto; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { window.prompt('Copie a chave Pix:', texto); }
+      document.body.removeChild(ta);
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copiar-pix]');
+    if (!b || !info.pix_chave) return;
+    var aviso = b.closest('.pix, .resultado').querySelector('[data-copiado]');
+    copiar(info.pix_chave, aviso);
+  });
+
+  // Salvar na agenda (.ics)
+  $('btn-agenda').addEventListener('click', function () {
+    var ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Reveillon dos Amigos//PT-BR', 'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      'UID:reveillon-amigos-2027@convite',
+      'DTSTAMP:20261206T120000Z',
+      'DTSTART:20261231T180000Z',
+      'DTEND:20270102T180000Z',
+      'SUMMARY:Réveillon dos Amigos 2027',
+      'LOCATION:Fazenda Karfan',
+      'DESCRIPTION:Chegada às 15h (até no máximo 18h). Festa às 22h. Saída 02/01 às 15h.\\nComo chegar: ' + MAPA,
+      'URL:' + MAPA,
+      'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Amanhã é o Réveillon dos Amigos!', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'
+    ].join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    a.download = 'reveillon-dos-amigos-2027.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  // Formulário
+  var form = $('form');
+  function resposta() { var r = form.querySelector('input[name=resposta]:checked'); return r ? r.value : ''; }
+  function atualizarPrevia() {
+    var vai = resposta() !== 'nao';
+    $('bloco-vai').hidden = !vai;
+    $('acomp').textContent = acomp;
+    $('c-nomes').hidden = acomp === 0;
+    var p = $('total-previo');
+    if (!vai || !info.cota) { p.hidden = true; return; }
+    var pessoas = 1 + acomp, total = pessoas * info.cota;
+    p.innerHTML = pessoas + (pessoas === 1 ? ' pessoa' : ' pessoas') + ' × ' + esc(reais(info.cota)) + ' = <b>' + esc(reais(total)) + '</b>';
+    p.hidden = false;
+  }
+  form.addEventListener('change', atualizarPrevia);
+  form.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-acomp]');
+    if (!b) return;
+    acomp = Math.max(0, Math.min(10, acomp + Number(b.dataset.acomp)));
+    atualizarPrevia();
+  });
+
+  // Máscara simples de telefone
+  $('telefone').addEventListener('input', function (e) {
+    var d = e.target.value.replace(/\D/g, '').slice(0, 11);
+    var f = d.length > 6 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length === 11 ? 7 : 6) + '-' + d.slice(d.length === 11 ? 7 : 6)
+      : d.length > 2 ? '(' + d.slice(0, 2) + ') ' + d.slice(2) : d;
+    e.target.value = f;
+  });
+
+  // Lembra nome e WhatsApp neste aparelho (conveniência)
+  try {
+    var salvo = JSON.parse(localStorage.getItem(CHAVE_LOCAL) || 'null');
+    if (salvo) { $('nome').value = salvo.nome || ''; $('telefone').value = salvo.telefone || ''; }
+  } catch (e) { /* navegação privada */ }
+
+  function erro(msg, campo) {
+    $('erro').textContent = msg; $('erro').hidden = false;
+    ['c-nome', 'c-tel'].forEach(function (id) { $(id).classList.toggle('erro', id === campo); });
+    if (campo) $(campo).querySelector('input').focus();
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('erro').hidden = true;
+    var dados = {
+      nome: $('nome').value.trim(),
+      telefone: $('telefone').value.trim(),
+      resposta: resposta(),
+      acompanhantes: resposta() === 'nao' ? 0 : acomp,
+      acompanhantes_nomes: acomp ? $('acompanhantes_nomes').value.trim() : '',
+      restricao: $('restricao').value.trim(),
+      recado: $('recado').value.trim()
+    };
+    if (dados.nome.length < 3) return erro('Informe seu nome completo.', 'c-nome');
+    var dig = dados.telefone.replace(/\D/g, '');
+    if (dig.length < 10 || dig.length > 11) return erro('Informe seu WhatsApp com DDD, ex.: (64) 99999-0000.', 'c-tel');
+    var btn = $('enviar');
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    api('conviteConfirmar', dados).then(function (r) {
+      try { localStorage.setItem(CHAVE_LOCAL, JSON.stringify({ nome: dados.nome, telefone: dados.telefone })); } catch (e2) { /* ignora */ }
+      if (r.pix_chave) { info.pix_chave = r.pix_chave; info.pix_nome = r.pix_nome; }
+      mostrarResultado(r);
+    }).catch(function (err) {
+      erro(err.message);
+    }).then(function () {
+      btn.disabled = false; btn.textContent = 'Enviar resposta';
+    });
+  });
+
+  function mostrarResultado(r) {
+    var primeiro = esc(String(r.nome).split(' ')[0]);
+    var html;
+    if (r.status === 'Não vai') {
+      html = '<h3>Que pena, ' + primeiro + '</h3><p class="lead">Registramos que você não vai. Vamos sentir sua falta! Se mudar de ideia, responda de novo até 15/12.</p>';
+    } else {
+      var metade = Math.round(r.total * 50) / 100;
+      var titulo = r.status === 'Talvez' ? 'Anotado, ' + primeiro : 'Oba, ' + primeiro + '!';
+      var texto = r.status === 'Talvez'
+        ? 'Registramos seu "talvez". Lembre que a presença só fica garantida com o pagamento de 50% até 15/12.'
+        : 'Sua resposta foi registrada. Para garantir a vaga, pague 50% até 15/12 e o restante até 25/12.';
+      var linhas = [
+        ['Pessoas', r.pessoas],
+        ['Cota por pessoa', reais(r.cota)],
+        ['1ª parte · até 15/12', reais(metade)],
+        ['2ª parte · até 25/12', reais(r.total - metade)]
+      ];
+      if (r.pago > 0) linhas.push(['Já recebido', reais(r.pago)]);
+      var msgZap = 'Oi! Sou ' + r.nome + ' e confirmei o Réveillon dos Amigos 2027 (' + r.pessoas + (r.pessoas === 1 ? ' pessoa' : ' pessoas') + ', total ' + reais(r.total) + '). Segue o comprovante do Pix.';
+      html = '<h3>' + esc(titulo) + '</h3><p class="lead">' + esc(texto) + '</p>' +
+        '<dl class="resumo">' + linhas.map(function (l) { return '<div><dt>' + esc(l[0]) + '</dt><dd>' + esc(l[1]) + '</dd></div>'; }).join('') +
+        '<div class="forte"><dt>' + (r.pago > 0 ? 'Falta pagar' : 'Total') + '</dt><dd>' + esc(reais(r.pago > 0 ? r.falta : r.total)) + '</dd></div></dl>' +
+        (info.pix_chave ? '<p class="overline" style="margin-bottom:4px">Chave Pix</p><p class="pix-chave" style="margin-bottom:4px">' + esc(info.pix_chave) + '</p>' +
+          (info.pix_nome ? '<p style="color:var(--muted);margin:0 0 24px">Favorecido: ' + esc(info.pix_nome) + '</p>' : '') : '') +
+        '<div class="btns">' +
+          (info.pix_chave ? '<button class="btn" type="button" data-copiar-pix><svg aria-hidden="true"><use href="#i-copiar"/></svg>Copiar chave Pix</button>' : '') +
+          '<a class="btn btn--ghost" target="_blank" rel="noopener" href="' + esc(linkZap(msgZap)) + '"><svg aria-hidden="true"><use href="#i-zap"/></svg>Enviar comprovante</a>' +
+        '</div><p class="copiado" data-copiado aria-live="polite"></p>';
+    }
+    html += '<p style="margin:32px 0 0"><button type="button" class="btn btn--ghost" id="editar">Alterar resposta</button></p>';
+    var box = $('resultado');
+    box.innerHTML = html; box.hidden = false; form.hidden = true;
+    box.focus({ preventScroll: true });
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('editar').addEventListener('click', function () {
+      box.hidden = true; form.hidden = false;
+      $('t-conf').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  atualizarPrevia();
+})();
+</script>
+</body>
+</html>
