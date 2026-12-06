@@ -132,7 +132,15 @@ section { padding: 64px 0; }
 
 /* Cartões informativos */
 .cards { display: grid; gap: 16px; grid-template-columns: 1fr; }
-@media (min-width: 720px) { .cards { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
+@media (min-width: 720px) { .cards { grid-template-columns: repeat(2, 1fr); gap: 24px; } .card-combinados { grid-column: 1 / -1; } }
+@media (min-width: 1000px) { .cards { grid-template-columns: repeat(3, 1fr); } .card-combinados { grid-column: auto; } }
+.card-cardapio { grid-column: 1 / -1; }
+.menu { display: grid; gap: 28px; margin: 8px 0 28px; }
+@media (min-width: 720px) { .menu { grid-template-columns: repeat(2, 1fr); gap: 32px 48px; } }
+@media (min-width: 1000px) { .menu { grid-template-columns: repeat(4, 1fr); } }
+.menu-grupo .overline { color: var(--gold); margin: 0 0 12px; }
+.lista .obs { color: #6b6b6b; }
+.card .aviso-bebida { font: 400 16px/24px var(--sans); border-left: 1px solid var(--gold); padding: 4px 0 4px 16px; margin: 0 0 16px; }
 .card { border: 1px solid var(--hairline); border-radius: 22px; padding: 32px 24px; background: var(--canvas); }
 @media (min-width: 720px) { .card { padding: 32px; } }
 .card .num { font: 400 12px/16px var(--sans); letter-spacing: 1.3px; color: var(--gold); margin: 0 0 12px; }
@@ -144,7 +152,6 @@ section { padding: 64px 0; }
 .lista li:first-child { border-top: 0; padding-top: 0; }
 .lista li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 6px; height: 6px; border: 1px solid var(--gold); transform: rotate(45deg); }
 .lista li:first-child::before { top: 9px; }
-.pendente { display: inline-block; padding: 4px 12px; border-radius: 1000px; border: 1px solid var(--ink); font: 500 12px/18px var(--sans); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
 
 /* Pagamento */
 .cota { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 24px 0; border-top: 1px solid rgba(255,255,255,.35); border-bottom: 1px solid rgba(255,255,255,.35); margin: 0 0 32px; }
@@ -332,37 +339,67 @@ section[id], [id="t-conf"] { scroll-margin-top: 80px; }
           <p class="num">01</p>
           <h3>Hospedagem</h3>
           <p>Duas noites na sede da fazenda: 31/12 e 01/01.</p>
-          <p>A divisão de quartos e camas será combinada no grupo, conforme as confirmações. Se tiver colchão inflável, leve: ajuda muito.</p>
+          <p>Não se preocupe, terá camas para todos.</p>
         </article>
         <article class="card">
           <p class="num">02</p>
-          <h3>Cardápio</h3>
-          <span class="pendente">A definir</span>
-          <p>Estamos fechando o cardápio e avisamos no grupo assim que estiver pronto.</p>
-          <p>Tem alguma restrição alimentar? Conte para a gente na confirmação.</p>
-        </article>
-        <article class="card">
-          <p class="num">03</p>
           <h3>O que levar</h3>
           <ul class="lista">
-            <li>Roupa de banho e toalha de piscina</li>
-            <li>Roupa para a festa da virada</li>
-            <li>Roupa de cama, travesseiro e toalha de banho</li>
-            <li>Protetor solar, repelente e boné</li>
-            <li>Chinelo e um agasalho leve para a noite</li>
-            <li>Remédios de uso pessoal e carregador</li>
+            <li>Roupa de banho</li>
+            <li>Protetor solar e repelente</li>
+            <li>Agasalho</li>
+            <li>Remédios de uso pessoal</li>
+            <li>Sua bebida alcoólica</li>
           </ul>
         </article>
-        <article class="card">
-          <p class="num">04</p>
+        <article class="card card-combinados">
+          <p class="num">03</p>
           <h3>Combinados</h3>
           <ul class="lista">
-            <li>Cada pessoa da sua confirmação conta na cota, e acompanhante só se estiver confirmado</li>
-            <li>Pets: combine antes com a organização</li>
-            <li>Na beira d'água, criança sempre acompanhada de um adulto</li>
-            <li>Bebeu, não dirija: a ideia é ficar até o dia 02</li>
-            <li>Lixo no lugar certo: vamos deixar a fazenda como encontramos</li>
+            <li>É uma fazenda: cuidado com bichos, como escorpiões</li>
+            <li>Ande sempre de chinelo e evite deixar roupas e malas no chão</li>
+            <li>Banho só frio, para não cair a energia</li>
           </ul>
+        </article>
+        <article class="card card-cardapio" id="cardapio">
+          <p class="num">04</p>
+          <h3>Cardápio do Réveillon</h3>
+          <div class="menu">
+            <div class="menu-grupo">
+              <p class="overline">Entradas</p>
+              <ul class="lista">
+                <li>Tábua de frios e torradas</li>
+                <li>Patês de frango e de bacon</li>
+                <li>Terrine de salaminho com tomate confit</li>
+              </ul>
+            </div>
+            <div class="menu-grupo">
+              <p class="overline">Prato principal</p>
+              <ul class="lista">
+                <li>Arroz branco</li>
+                <li>Filé ao molho madeira</li>
+                <li>Frango ao molho branco</li>
+                <li>Salada tropical</li>
+                <li>Capeletti de carne seca <span class="obs">(ou outra massa, a confirmar)</span></li>
+              </ul>
+            </div>
+            <div class="menu-grupo">
+              <p class="overline">Sobremesas</p>
+              <ul class="lista">
+                <li>Merengue de morango</li>
+                <li>Torta de leite Ninho com chocolate</li>
+              </ul>
+            </div>
+            <div class="menu-grupo">
+              <p class="overline">Bebidas</p>
+              <ul class="lista">
+                <li>Sucos e refrigerantes</li>
+                <li>Gelo</li>
+              </ul>
+            </div>
+          </div>
+          <p class="aviso-bebida"><b>Bebidas alcoólicas:</b> cada um leva a sua.</p>
+          <p>Tem alguma restrição alimentar? Conte para a gente na confirmação.</p>
         </article>
       </div>
     </div>
