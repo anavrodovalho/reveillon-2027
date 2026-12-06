@@ -464,7 +464,7 @@ section[id], [id="t-conf"] { scroll-margin-top: 80px; }
       <div class="ornament"><svg aria-hidden="true"><use href="#losango"/></svg></div>
       <p class="overline">Confirmação de presença</p>
       <h2 class="h2 it" id="t-conf">Você vem?</h2>
-      <p class="lead">Responda até 15/12. Se mudar de ideia, é só responder de novo com o mesmo WhatsApp que a gente atualiza. <span id="ja-confirmados"></span></p>
+      <p class="lead">Responda até 15/12. Se mudar de ideia, é só responder de novo com o mesmo WhatsApp que a gente atualiza.</p>
 
       <form class="form" id="form" novalidate>
         <div class="linha">
@@ -599,7 +599,6 @@ section[id], [id="t-conf"] { scroll-margin-top: 80px; }
   }
   api('conviteInfo').then(function (d) {
     info = d;
-    if (d.pessoas_confirmadas > 1) $('ja-confirmados').textContent = 'Já são ' + d.pessoas_confirmadas + ' pessoas confirmadas.';
     mostrarInfo();
   }).catch(function () {
     $('pix-chave').textContent = 'Não carregou. Peça a chave no WhatsApp.';
