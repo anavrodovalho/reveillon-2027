@@ -102,12 +102,12 @@ a { color: inherit; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,.12) 50%, rgba(0,0,0,.72) 100%); }
 /* Computador: a caixa tem a proporção da foto (1280×720), então nada é cortado */
 @media (min-width: 1024px) { .hero { min-height: 0; aspect-ratio: 1280 / 720; } }
-/* Celular: foto 9:16 inteira, sem degradê; o texto fica logo abaixo, num bloco creme */
+/* Celular: a caixa tem a proporção da foto 9:16 (nada cortado) e o texto fica por cima, no gramado.
+   Sombreado só preto (sem vinho) embaixo, para dar leitura. Se o texto crescer, a caixa cresce junto. */
 @media (max-width: 719px) {
-  .hero { display: block; min-height: 0; background: var(--cream); color: var(--ink); }
-  .hero picture { display: block; }
-  .hero img { position: relative; display: block; height: auto; }
-  .hero::after { inset: 0 0 auto 0; aspect-ratio: 720 / 1280; background: linear-gradient(180deg, rgba(0,0,0,.4) 0%, rgba(0,0,0,0) 14%); }
+  .hero { min-height: 0; aspect-ratio: 720 / 1280; overflow: visible; }
+  .hero img { object-position: 50% 0; }
+  .hero::after { background: linear-gradient(180deg, rgba(0,0,0,.4) 0%, rgba(0,0,0,0) 14%, rgba(0,0,0,0) 48%, rgba(0,0,0,.55) 68%, rgba(0,0,0,.82) 100%); }
 }
 .hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 120px; padding-bottom: 48px; }
 .hero .overline { color: var(--gold-soft); }
@@ -118,14 +118,14 @@ a { color: inherit; }
 .contagem { display: flex; width: fit-content; align-items: baseline; gap: 10px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--gold); font: 400 12px/16px var(--sans); letter-spacing: 1.3px; text-transform: uppercase; color: rgba(255,255,255,.85); }
 .contagem strong { font: 600 26px/1 var(--sans); letter-spacing: 0; color: var(--canvas); }
 @media (max-width: 719px) {
-  .hero .wrap { padding-top: 32px; padding-bottom: 40px; }
-  .hero .overline { color: var(--gold); }
-  .hero h1 { color: var(--oxblood); }
-  .hero .hero-lead { color: var(--ink); }
-  .hero .btn--light { background: var(--oxblood); color: var(--canvas); border-color: var(--oxblood); }
-  .hero .btn--outline-light { background: transparent; color: var(--oxblood); border-color: var(--oxblood); }
-  .hero .contagem { color: var(--ink); }
-  .hero .contagem strong { color: var(--oxblood); }
+  .hero .wrap { padding-top: 0; padding-bottom: 24px; }
+  .hero .overline { margin-bottom: 8px; }
+  .hero h1 { font-size: 30px; line-height: 36px; margin-bottom: 8px; }
+  .hero .hero-lead { font-size: 16px; line-height: 23px; margin-bottom: 18px; }
+  .hero .btns { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; width: 100%; }
+  .hero .btns .btn { min-height: 46px; padding: 12px 8px; font-size: 12px; letter-spacing: .4px; white-space: normal; text-align: center; }
+  .hero .contagem { margin-top: 16px; padding-top: 12px; }
+  .hero .contagem strong { font-size: 22px; }
 }
 
 /* Seções */
@@ -544,7 +544,7 @@ section[id], [id="t-conf"] { scroll-margin-top: 80px; }
   // Cabeçalho: transparente sobre a foto do topo, branco depois dela
   (function () {
     var nav = document.querySelector('.nav'), hero = document.querySelector('.hero');
-    function ajustar() { nav.classList.toggle('nav--solid', window.scrollY > (window.innerWidth < 720 ? hero.querySelector('img').offsetHeight : hero.offsetHeight) - nav.offsetHeight); }
+    function ajustar() { nav.classList.toggle('nav--solid', window.scrollY > hero.offsetHeight - nav.offsetHeight); }
     window.addEventListener('scroll', ajustar, { passive: true });
     window.addEventListener('resize', ajustar);
     ajustar();
