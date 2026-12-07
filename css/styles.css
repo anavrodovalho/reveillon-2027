@@ -600,3 +600,40 @@ code { font-size: 12.5px; background: var(--neutro-fundo); padding: 1px 5px; bor
   #vista-convidados .tabela .acoes { white-space: normal; }
   #vista-convidados .tabela .acoes .botoes-linha { flex-wrap: wrap; justify-content: flex-end; width: 200px; margin-left: auto; }
 }
+
+/* ───────────── Identidade do convite (Cormorant + rótulos dourados espaçados) ───────────── */
+.topo h1 { font-size: 26px; font-weight: 600; }
+.painel-cabecalho h2, .painel-cabecalho h1 { font-family: var(--titulo); font-style: italic; font-weight: 700; font-size: 34px; line-height: 1.1; color: var(--marinho); }
+[data-theme="dark"] .painel-cabecalho h2, [data-theme="dark"] .painel-cabecalho h1 { color: var(--texto); }
+.cartao-titulo h2, .cartao h2, .cartao h3 { font-family: var(--titulo); font-size: 23px; font-weight: 600; line-height: 1.2; }
+.cartao { padding: 22px; }
+.card-numero { padding: 18px 20px; gap: 6px; transition: transform .25s cubic-bezier(.22,.61,.36,1), box-shadow .25s; }
+.card-link:hover { transform: translateY(-2px); box-shadow: var(--sombra-alta); text-decoration: none; }
+.card-numero .rotulo-card, .secao-titulo, .tabela th, .resumo-financeiro .rotulo-card {
+  font-family: var(--fonte); font-size: 10.5px; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; color: var(--dourado);
+}
+.card-numero .valor-card { font-weight: 600; letter-spacing: -.2px; }
+.rotulo { font-size: 11px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; }
+.campo { border-radius: 12px; }
+.botao { font-size: 11px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; }
+.botao-pequeno { font-size: 10px; letter-spacing: 1.2px; }
+.contagem { background: transparent; color: var(--dourado); border: 1px solid var(--dourado); font-size: 10.5px; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; }
+.aba { letter-spacing: .3px; }
+.menu { border-top: 0; }
+.menu-item.ativo::before { background: var(--dourado-claro); }
+.menu-logo .marca-texto { font-family: var(--titulo); font-weight: 500; font-size: 19px; letter-spacing: 2.6px; text-transform: uppercase; line-height: 1.15; }
+.menu-logo .marca-texto small { display: block; font: 600 9px/12px var(--fonte); letter-spacing: 2.4px; color: var(--dourado-claro); margin-top: 6px; }
+.menu-logo .marca-simbolo { letter-spacing: 0; }
+
+/* Login: fundo creme, cartão marrom com os fogos do convite. */
+.login { background: var(--fundo); }
+.login-caixa { border: 0; border-radius: var(--raio); padding: 40px 32px 32px; box-shadow: var(--sombra-alta); background: linear-gradient(180deg, rgba(51,32,15,.55), rgba(51,32,15,.88) 55%), var(--marinho) url(../convite/previa-marrom.jpg) center / cover no-repeat; }
+.login-caixa .marca-texto { font: 700 10.5px/14px var(--fonte); letter-spacing: 3px; text-transform: uppercase; color: var(--dourado-claro); }
+.login-caixa h1 { font-family: var(--titulo); font-style: italic; font-weight: 700; font-size: 38px; line-height: 1.1; margin: 4px 0 8px; }
+.login-caixa .rotulo { color: rgba(255, 255, 255, .85); }
+.login-caixa .botao-primario { background: #FFFFFF; color: var(--marinho); }
+.login-caixa .botao-primario:hover:not(:disabled) { background: var(--dourado-claro); }
+[data-theme="dark"] .login-caixa { background-color: var(--cartao); }
+
+/* Relatório e impressão seguem a mesma tipografia. */
+.relatorio h3 { font-family: var(--titulo); font-size: 22px; }

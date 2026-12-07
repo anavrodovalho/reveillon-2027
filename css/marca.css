@@ -1,45 +1,50 @@
-/* Réveillon 2027 — paleta da planilha Controle_Reveillon: marrom #5C4033, bege #F5EBDC/#E6DCCF, terracota #D9A07E; Sora nos títulos + Inter; pílulas e cantos 18px.
+/* Réveillon 2027 — mesma identidade do convite (convite/index.html): marrom #4E3220, dourado #916E27,
+   creme #F7F2EA, linhas #E4DCCD; títulos em Cormorant Garamond, texto e números em Inter,
+   rótulos em caixa alta espaçada dourada; cartões arredondados (24px) com sombra em tom marrom; botões em pílula.
    Tokens usados por css/styles.css. --fonte define a família do texto. */
 
 :root {
   --fonte: Inter;
-  --marinho: #5C4033;
-  --dourado: #D9A07E;
+  --titulo: "Cormorant Garamond", Cormorant, Georgia, serif;
+  --marinho: #4E3220;
+  --dourado: #916E27;
+  --dourado-claro: #D8C9A6;
 
-  --fundo: #F8F1E7;
-  --cartao: #FFFCF7;
-  --borda: #E6DCCF;
-  --texto: #2E211A;
-  --texto-2: #7A6658;
-  --menu: #5C4033;
+  --fundo: #F7F2EA;
+  --cartao: #FFFFFF;
+  --borda: #E4DCCD;
+  --texto: #2A1E16;
+  --texto-2: #6B5F55;
+  --menu: #4E3220;
   --menu-texto: #FFFFFF;
-  --menu-texto-2: rgba(255, 248, 240, 0.72);
-  --menu-hover: rgba(255, 255, 255, 0.09);
-  --primario: #5C4033;
+  --menu-texto-2: rgba(255, 255, 255, 0.72);
+  --menu-hover: rgba(255, 255, 255, 0.08);
+  --primario: #4E3220;
   --primario-texto: #FFFFFF;
-  --primario-hover: #6E4E3F;
-  --link: #A35F3A;
-  --barra: #C98863;
-  --campo-fundo: #FFFCF7;
-  --sombra: 0 1px 2px rgba(92, 64, 51, 0.06), 0 4px 12px rgba(92, 64, 51, 0.05);
-  --grafico-previsto: #5C4033;
+  --primario-hover: #33200F;
+  --link: #916E27;
+  --barra: #916E27;
+  --campo-fundo: #FFFFFF;
+  --sombra: 0 1px 1px rgba(51, 32, 15, .04), 0 6px 14px -4px rgba(51, 32, 15, .08), 0 22px 48px -18px rgba(51, 32, 15, .18);
+  --sombra-alta: 0 2px 2px rgba(51, 32, 15, .04), 0 14px 28px -8px rgba(51, 32, 15, .14), 0 40px 80px -28px rgba(51, 32, 15, .3);
+  --grafico-previsto: #4E3220;
   --grafico-recebido: #5E7F45;
-  --grade: #E6DCCF;
-  --skeleton-a: #EFE5D8;
-  --skeleton-b: #F7EFE4;
+  --grade: #E4DCCD;
+  --skeleton-a: #EFE7DA;
+  --skeleton-b: #F7F2EA;
   --linha-atrasada: #FBEDE6;
-  --linha-hover: #F5EBDC;
+  --linha-hover: #FAF6EF;
 
-  --vermelho: #B4472E; --vermelho-fundo: #F6DED5; --vermelho-texto: #8A321F;
-  --ambar: #C2873B;    --ambar-fundo: #F7E8CF;    --ambar-texto: #7D5418;
-  --verde: #5E7F45;    --verde-fundo: #E3ECD8;    --verde-texto: #3F5A2C;
-  --azul: #8A7563;     --azul-fundo: #EDE4D9;     --azul-texto: #5C4A3C;
-  --roxo: #C98863;     --roxo-fundo: #F5E3D7;     --roxo-texto: #8E4F2E;
-  --neutro-fundo: #EFE6DA; --neutro-texto: #6B5848;
+  --vermelho: #B3261E; --vermelho-fundo: #F7DFDB; --vermelho-texto: #8C1D17;
+  --ambar: #916E27;    --ambar-fundo: #F3EBD9;    --ambar-texto: #6E5216;
+  --verde: #5E7F45;    --verde-fundo: #E5ECDC;    --verde-texto: #3F5A2C;
+  --azul: #6B5F55;     --azul-fundo: #EFE9E0;     --azul-texto: #4E4239;
+  --roxo: #916E27;     --roxo-fundo: #F3EBD9;     --roxo-texto: #6E5216;
+  --neutro-fundo: #F0EADF; --neutro-texto: #6B5F55;
 
-  --raio: 18px;
-  --raio-p: 8px;
-  --menu-largura: 240px;
+  --raio: 24px;
+  --raio-p: 12px;
+  --menu-largura: 248px;
 
   --sa-top: env(safe-area-inset-top, 0px);
   --sa-bottom: env(safe-area-inset-bottom, 0px);
@@ -48,37 +53,39 @@
 }
 
 [data-theme="dark"] {
-  --fundo: #1B1511;
-  --cartao: #251D17;
-  --borda: #3A2E25;
-  --texto: #F3E9DC;
-  --texto-2: #B8A797;
-  --menu: #140F0C;
+  --dourado: #C9A55C;
+  --fundo: #17100A;
+  --cartao: #221810;
+  --borda: #3A2B1E;
+  --texto: #F7F2EA;
+  --texto-2: #BFB1A0;
+  --menu: #100A06;
   --menu-texto: #FFFFFF;
-  --menu-texto-2: rgba(243, 233, 220, 0.65);
+  --menu-texto-2: rgba(247, 242, 234, 0.65);
   --menu-hover: rgba(255, 255, 255, 0.06);
-  --primario: #D9A07E;
-  --primario-texto: #2A1C14;
-  --primario-hover: #E4B597;
-  --link: #E3B08F;
-  --barra: #D9A07E;
-  --campo-fundo: #1F1813;
-  --sombra: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
-  --grafico-previsto: #D9A07E;
+  --primario: #D8C9A6;
+  --primario-texto: #33200F;
+  --primario-hover: #E6DBC1;
+  --link: #D8C9A6;
+  --barra: #C9A55C;
+  --campo-fundo: #1C140D;
+  --sombra: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 24px -10px rgba(0, 0, 0, .45);
+  --sombra-alta: 0 2px 2px rgba(0, 0, 0, .12), 0 18px 36px -12px rgba(0, 0, 0, .5);
+  --grafico-previsto: #D8C9A6;
   --grafico-recebido: #8FB073;
-  --grade: #3A2E25;
-  --skeleton-a: #3A2E25;
-  --skeleton-b: #251D17;
-  --linha-atrasada: rgba(180, 71, 46, 0.14);
-  --linha-hover: #2F251E;
+  --grade: #3A2B1E;
+  --skeleton-a: #3A2B1E;
+  --skeleton-b: #221810;
+  --linha-atrasada: rgba(179, 38, 30, 0.14);
+  --linha-hover: #2A1E14;
 
-  --vermelho: #D9694D; --vermelho-fundo: rgba(180, 71, 46, 0.22); --vermelho-texto: #F2A48F;
-  --ambar: #D9A24F;    --ambar-fundo: rgba(194, 135, 59, 0.22);   --ambar-texto: #EFC98A;
-  --verde: #8FB073;    --verde-fundo: rgba(94, 127, 69, 0.26);    --verde-texto: #B9D3A2;
-  --azul: #B8A797;     --azul-fundo: rgba(184, 167, 151, 0.16);   --azul-texto: #D9CCBF;
-  --roxo: #D9A07E;     --roxo-fundo: rgba(217, 160, 126, 0.2);    --roxo-texto: #EBC2A8;
-  --neutro-fundo: #3A2E25; --neutro-texto: #B8A797;
+  --vermelho: #E07A6E; --vermelho-fundo: rgba(179, 38, 30, 0.22);  --vermelho-texto: #F2A79E;
+  --ambar: #C9A55C;    --ambar-fundo: rgba(201, 165, 92, 0.18);    --ambar-texto: #E6CF9C;
+  --verde: #8FB073;    --verde-fundo: rgba(94, 127, 69, 0.26);     --verde-texto: #B9D3A2;
+  --azul: #BFB1A0;     --azul-fundo: rgba(191, 177, 160, 0.14);    --azul-texto: #DCD1C3;
+  --roxo: #C9A55C;     --roxo-fundo: rgba(201, 165, 92, 0.18);     --roxo-texto: #E6CF9C;
+  --neutro-fundo: #3A2B1E; --neutro-texto: #BFB1A0;
 }
-h1, h2, h3, .topo h1 { font-family: Sora, var(--fonte), sans-serif; }
+h1, h2, h3, .topo h1 { font-family: var(--titulo); font-weight: 600; letter-spacing: .2px; }
 .botao, .pilula { border-radius: 999px; }
-.avatar { color: #5C4033; background: #F5EBDC; }
+.avatar { color: #FFFFFF; background: var(--dourado); }

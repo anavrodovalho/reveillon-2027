@@ -675,7 +675,6 @@ section[id], [id="t-conf"] { scroll-margin-top: 72px; }
 'use strict';
 (function () {
   var ZAP = '5564992332760';
-  var CHEGADA = new Date('2026-12-31T15:00:00-03:00');
   var CHAVE_LOCAL = 'reveillon2027_convite';
   var info = { cota: null, pix_chave: '', pix_nome: '' };
   var acomp = 0;
@@ -703,11 +702,11 @@ section[id], [id="t-conf"] { scroll-margin-top: 72px; }
     });
   }
 
-  // Contagem regressiva (conta até a chegada, 31/12, mesmo dia da virada)
+  // Contagem regressiva: dias de calendário até 31/12 (hoje 07/12 → 24)
   (function () {
-    var ms = CHEGADA - new Date();
-    if (ms <= 0) return;
-    var d = Math.ceil(ms / 86400000);
+    var h = new Date();
+    var d = Math.round((Date.UTC(2026, 11, 31) - Date.UTC(h.getFullYear(), h.getMonth(), h.getDate())) / 86400000);
+    if (d <= 0) return;
     $('dias').textContent = d;
     $('dias-rotulo').textContent = d === 1 ? 'dia para a virada' : 'dias para a virada';
     $('contagem').hidden = false;
