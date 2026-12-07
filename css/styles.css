@@ -637,3 +637,7 @@ code { font-size: 12.5px; background: var(--neutro-fundo); padding: 1px 5px; bor
 
 /* Relatório e impressão seguem a mesma tipografia. */
 .relatorio h3 { font-family: var(--titulo); font-size: 22px; }
+.barra-ferramentas input[type="search"] { flex-basis: 170px; }
+.barra-ferramentas .campo { flex-basis: 170px; }
+.barra-ferramentas .botao { padding-left: 18px; padding-right: 18px; }
+.login-caixa .botao { border-radius: 999px; }

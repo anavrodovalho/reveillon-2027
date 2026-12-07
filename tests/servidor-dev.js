@@ -69,7 +69,7 @@ http.createServer((req, res) => {
   }
   const urlLimpa = decodeURIComponent(req.url.split('?')[0]);
   let arquivo = path.join(raiz, urlLimpa === '/' ? 'index.html' : urlLimpa);
-  if (urlLimpa.endsWith('/')) arquivo = path.join(arquivo, 'index.html');   // /convite/ → convite/index.html
+  if (urlLimpa !== '/' && urlLimpa.endsWith('/')) arquivo = path.join(arquivo, 'index.html');   // /convite/ → convite/index.html
   if (!arquivo.startsWith(raiz) || !fs.existsSync(arquivo) || fs.statSync(arquivo).isDirectory()) {
     res.writeHead(404); res.end('não encontrado'); return;
   }
