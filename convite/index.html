@@ -21,256 +21,283 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 @font-face { font-family: "Algarismos"; src: url(inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0024-0025, U+0030-0039; }
-/* Sistema: marrom (#4e3220) como cor principal (títulos, botões, faixas), dourado antigo (#916e27) em
-   filetes, rótulos e ornamentos, creme como fundo de apoio; Libre Caslon nos títulos e textos
-   (sem caixa alta, números sempre em Inter), Inter em rótulos e botões; cantos 0px, exceto cartões (22px). Sem sombras. */
+/* Sistema baseado no design da Four Seasons, com as cores do réveillon:
+   - Três vozes: Cormorant Garamond leve (no lugar da Saol Display) para títulos de atmosfera,
+     Inter em caixa alta, pequena e espaçada (no lugar da Neue Helvetica) para rótulos, menu e botões,
+     EB Garamond (no lugar da Monotype Garamond) para os textos.
+   - Números sempre em Inter (fonte "Algarismos"), exceto o "2027" do título.
+   - Marrom no lugar do preto, branco como fundo, dourado só em filetes e rótulos.
+   - Cantos 0px em tudo, sem sombras, filetes finos e muito respiro (módulo de 40px). */
 :root {
-  --ink: #1c1c1c;
+  --ink: #2a1e16;
   --canvas: #ffffff;
   --gold: #916e27;
-  --marrom: #4e3220;
-  --muted: #646464;
-  --light: #707070;
-  --hairline: #bfbfbf;
-  --soft: #f6f4f0;
-  --error: #d0021b;
-  /* "Algarismos" vem antes: todo número (0–9, $ e %) sai na fonte sem serifa, mesmo dentro de texto serifado */
-  --serif-display: "Algarismos", "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
-  --serif: "Algarismos", "Libre Caslon Text", Georgia, serif;
-  --marrom-escuro: #33200f;
   --gold-soft: #d8c9a6;
+  --marrom: #4e3220;
+  --marrom-escuro: #33200f;
+  --muted: #6b5f55;
+  --hairline: #e4dccd;
   --cream: #f7f2ea;
-  --sans: Inter, "Helvetica Neue", Arial, sans-serif;
-  --gutter: 16px;
+  --error: #b3261e;
+  --display: "Algarismos", "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --serif: "Algarismos", "EB Garamond", Garamond, Georgia, serif;
+  --sans: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --gutter: 20px;
 }
-@media (min-width: 720px) { :root { --gutter: 32px; } }
-@media (min-width: 1100px) { :root { --gutter: 48px; } }
+@media (min-width: 720px) { :root { --gutter: 40px; } }
+@media (min-width: 1100px) { :root { --gutter: 60px; } }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 24px; overflow-x: hidden; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 18px/27px var(--serif); letter-spacing: .2px; overflow-x: hidden; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
 
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
-.overline { font: 600 12px/16px var(--sans); letter-spacing: 1.3px; text-transform: uppercase; color: var(--gold); margin: 0 0 16px; }
-.h2 { font: 700 28px/34px var(--serif); margin: 0 0 24px; color: var(--marrom); }
-@media (min-width: 720px) { .h2 { font-size: 36px; line-height: 42px; } }
-.h2.it, .it { font-weight: 400; font-style: italic; }
-.lead { font: 400 18px/27px var(--serif); margin: 0 0 24px; max-width: 620px; }
-.ornament { display: flex; align-items: center; gap: 12px; color: var(--gold); margin: 0 0 24px; }
-.ornament::before, .ornament::after { content: ""; height: 1px; width: 40px; background: var(--gold); }
-.ornament svg { width: 10px; height: 10px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
+.estreito { max-width: 720px; margin-left: auto; margin-right: auto; }
+.centro { text-align: center; }
 
-/* Botões: 0px, 13px bold, 16×32 */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 53px; padding: 16px 32px; border: 1px solid var(--marrom); border-radius: 0; background: var(--marrom); color: var(--canvas); white-space: nowrap; font: 700 13px/16px var(--sans); letter-spacing: .6px; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+/* Rótulo (overline): Inter 11px, caixa alta, 3px de espaçamento */
+.overline { font: 700 11px/14px var(--sans); letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin: 0 0 20px; }
+/* Títulos de seção: Cormorant leve, caixa alta espaçada, tamanho contido */
+.h2 { font: 300 32px/38px var(--display); letter-spacing: 2px; text-transform: uppercase; color: var(--marrom); margin: 0 0 24px; }
+@media (min-width: 720px) { .h2 { font-size: 44px; line-height: 50px; } }
+.h2.it { font-style: italic; text-transform: none; letter-spacing: .5px; font-weight: 400; }
+.lead { font: 400 19px/30px var(--serif); margin: 0 0 24px; color: var(--ink); }
+@media (min-width: 720px) { .lead { font-size: 21px; line-height: 32px; } }
+.centro .lead { margin-left: auto; margin-right: auto; max-width: 620px; }
+.filete { width: 40px; height: 1px; background: var(--gold); border: 0; margin: 0 0 24px; }
+.centro .filete { margin-left: auto; margin-right: auto; }
+
+/* Botões: retângulo, 0px, Inter 11px bold caixa alta, 2.5px de espaçamento */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 28px; border: 1px solid var(--marrom); border-radius: 0; background: var(--marrom); color: var(--canvas); white-space: nowrap; font: 700 11px/14px var(--sans); letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
 .btn:hover { background: var(--marrom-escuro); border-color: var(--marrom-escuro); }
 .btn--ghost { background: transparent; color: var(--marrom); }
 .btn--ghost:hover { background: var(--marrom); color: var(--canvas); border-color: var(--marrom); }
 .btn--light { background: var(--canvas); color: var(--marrom); border-color: var(--canvas); }
 .btn--light:hover { background: transparent; color: var(--canvas); border-color: var(--canvas); }
-.btn--outline-light { background: transparent; color: var(--canvas); border-color: var(--gold-soft); }
+.btn--outline-light { background: transparent; color: var(--canvas); border-color: rgba(255,255,255,.75); }
 .btn--outline-light:hover { background: var(--canvas); color: var(--marrom); border-color: var(--canvas); }
-.btn[disabled] { opacity: .55; cursor: wait; }
-.btn svg { width: 16px; height: 16px; flex: none; }
-/* Botões lado a lado com a mesma largura (a do maior); no celular, um embaixo do outro, largura total */
+.btn[disabled] { opacity: .5; cursor: wait; }
+.btn svg { width: 15px; height: 15px; flex: none; }
+/* Botões lado a lado com a mesma largura; no celular, um embaixo do outro */
 .btns { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; max-width: 100%; }
 @media (max-width: 559px) { .btns { display: grid; grid-auto-flow: row; width: 100%; } }
 .pix .btns { display: grid; grid-auto-flow: row; grid-template-columns: minmax(0,1fr) minmax(0,1fr); width: 100%; }
 .pix .btn { padding-left: 12px; padding-right: 12px; }
 @media (max-width: 559px) { .pix .btns { grid-template-columns: 1fr; } }
 
-/* Topo */
-.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: transparent; border-bottom: 1px solid rgba(255,255,255,.28); transition: background .25s, border-color .25s; }
-.nav:not(.nav--solid) .marca, .nav:not(.nav--solid) .nav-links a { color: var(--canvas); text-shadow: 0 1px 8px rgba(0,0,0,.55); }
-.nav:not(.nav--solid) .marca small { color: var(--gold-soft); }
-.nav:not(.nav--solid) .nav-links a:hover { color: var(--gold-soft); }
-.nav--solid { background: var(--canvas); border-bottom: 2px solid var(--gold); }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-@media (min-width: 720px) { .nav .wrap { height: 80px; } }
-.marca { font: 700 17px/1.1 var(--serif); color: var(--marrom); text-decoration: none; white-space: nowrap; }
-.marca small { display: block; font: 600 10px/14px var(--sans); letter-spacing: 1.3px; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
-.nav-links { display: none; gap: 32px; }
-.nav-links a { font: 700 14px/24px var(--sans); text-decoration: none; padding: 16px 0; color: var(--ink); }
-.nav-links a:hover { color: var(--marrom); }
+/* Topo: 60px, links em Inter 11px espaçados */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: transparent; border-bottom: 1px solid rgba(255,255,255,.3); transition: background .3s, border-color .3s; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; max-width: none; }
+@media (min-width: 720px) { .nav .wrap { height: 72px; } }
+.marca { font: 400 17px/1 var(--display); letter-spacing: 3px; text-transform: uppercase; color: var(--marrom); text-decoration: none; white-space: nowrap; }
+.marca small { display: block; font: 500 9px/12px var(--sans); letter-spacing: 2.5px; color: var(--gold); margin-top: 5px; }
+.nav-links { display: none; gap: 36px; }
+.nav-links a { font: 500 11px/14px var(--sans); letter-spacing: 2.2px; text-transform: uppercase; text-decoration: none; padding: 8px 0; color: var(--ink); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.nav-links a:hover { border-bottom-color: currentColor; }
 @media (min-width: 960px) { .nav-links { display: flex; } }
-.nav .btn { min-height: 44px; padding: 12px 18px; }
+.nav .btn { min-height: 40px; padding: 10px 18px; }
+.nav:not(.nav--solid) .marca, .nav:not(.nav--solid) .nav-links a { color: var(--canvas); text-shadow: 0 1px 10px rgba(0,0,0,.45); }
+.nav:not(.nav--solid) .marca small { color: var(--gold-soft); }
+.nav:not(.nav--solid) .btn { background: transparent; border-color: rgba(255,255,255,.8); }
+.nav:not(.nav--solid) .btn:hover { background: var(--canvas); color: var(--marrom); }
+.nav--solid { background: var(--canvas); border-bottom-color: var(--hairline); }
+/* Celular: nome e botão mais compactos para caberem lado a lado; em telas bem estreitas o botão some (o da foto continua) */
+@media (max-width: 559px) { .marca { font-size: 14px; letter-spacing: 1.6px; } .marca small { font-size: 8px; letter-spacing: 1.8px; } .nav .btn { min-height: 38px; padding: 8px 12px; letter-spacing: 1.5px; } }
+@media (max-width: 379px) { .nav .btn { display: none; } }
 
-/* Hero */
-.hero { position: relative; background: #000; color: var(--canvas); min-height: min(88vh, 760px); display: flex; align-items: flex-end; overflow: hidden; }
+/* Hero: foto inteira, título leve em caixa alta, centralizado */
+.hero { position: relative; background: #000; color: var(--canvas); min-height: min(90vh, 780px); display: flex; overflow: hidden; }
 .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 55%; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,.12) 50%, rgba(0,0,0,.72) 100%); }
-/* Computador: a caixa tem a proporção da foto (1280×720), então nada é cortado */
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,.1) 50%, rgba(0,0,0,.7) 100%); }
+/* Computador: a caixa tem a proporção da foto (1280×720), nada é cortado */
 @media (min-width: 1024px) { .hero { min-height: 0; aspect-ratio: 1280 / 720; } }
-/* Celular: a caixa tem a proporção da foto 9:16 (nada cortado) e o texto fica por cima, no gramado.
-   Sombreado só preto (sem vinho) embaixo, para dar leitura. Se o texto crescer, a caixa cresce junto. */
+.hero .wrap { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; padding-top: 120px; padding-bottom: 56px; }
+.hero .overline { color: var(--canvas); margin-bottom: 20px; }
+.hero h1 { font: 300 44px/46px var(--display); letter-spacing: 3px; text-transform: uppercase; margin: 0 0 20px; max-width: 980px; text-shadow: 0 1px 24px rgba(0,0,0,.25); }
+.hero h1 .ano { font-family: "Cormorant Garamond", "Cormorant", Georgia, serif; }
+@media (min-width: 720px) { .hero h1 { font-size: 64px; line-height: 64px; } }
+/* Computador: título numa linha só, no alto (copa da árvore), e o resto embaixo (gramado): nada cobre a casa */
+@media (min-width: 1024px) { .hero h1 { font-size: clamp(44px, 4.4vw, 68px); line-height: 1.05; white-space: nowrap; max-width: none; } .hero .wrap { padding-top: 104px; padding-bottom: 40px; } .hero .overline { margin-bottom: 14px; } .hero .hero-base .hero-lead { max-width: 700px; margin-bottom: 24px; } .contagem { margin-top: 22px; padding-top: 12px; } }
+.hero .hero-lead { font: 400 19px/29px var(--serif); margin: 0 auto 32px; max-width: 520px; color: rgba(255,255,255,.94); }
+.contagem { display: flex; align-items: baseline; justify-content: center; gap: 12px; margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.55); font: 500 10px/13px var(--sans); letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,.88); }
+.contagem strong { font: 300 28px/1 var(--sans); letter-spacing: 0; color: var(--canvas); }
+/* Celular: foto 9:16 inteira. Título no céu (em cima) e o resto no gramado (embaixo), para não cobrir a casa.
+   Sombreado só preto. Se o texto crescer, a caixa cresce junto. */
 @media (max-width: 719px) {
   .hero { min-height: 0; aspect-ratio: 720 / 1280; overflow: visible; }
   .hero img { object-position: 50% 0; }
-  .hero::after { background: linear-gradient(180deg, rgba(0,0,0,.4) 0%, rgba(0,0,0,0) 14%, rgba(0,0,0,0) 48%, rgba(0,0,0,.55) 68%, rgba(0,0,0,.82) 100%); }
-}
-.hero .wrap { position: relative; z-index: 1; width: 100%; padding-top: 120px; padding-bottom: 48px; }
-.hero .overline { color: var(--gold-soft); }
-.hero h1 .ano { font-family: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif; }
-.hero h1 { font: 400 36px/42px var(--serif-display); margin: 0 0 16px; max-width: 900px; }
-@media (min-width: 720px) { .hero h1 { font-size: 52px; line-height: 58px; } }
-.hero .hero-lead { font: 400 18px/27px var(--serif); margin: 0 0 32px; max-width: 540px; color: rgba(255,255,255,.92); }
-.contagem { display: flex; width: fit-content; align-items: baseline; gap: 10px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--gold); font: 400 12px/16px var(--sans); letter-spacing: 1.3px; text-transform: uppercase; color: rgba(255,255,255,.85); }
-.contagem strong { font: 600 26px/1 var(--sans); letter-spacing: 0; color: var(--canvas); }
-@media (max-width: 719px) {
-  .hero .wrap { padding-top: 0; padding-bottom: 24px; }
-  .hero .overline { margin-bottom: 8px; }
-  .hero h1 { font-size: 30px; line-height: 36px; margin-bottom: 8px; }
-  .hero .hero-lead { font-size: 16px; line-height: 23px; margin-bottom: 18px; }
+  .hero::after { background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.25) 26%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 56%, rgba(0,0,0,.5) 72%, rgba(0,0,0,.8) 100%); }
+  .hero .wrap { justify-content: space-between; padding-top: 92px; padding-bottom: 28px; }
+  .hero .overline { margin-bottom: 14px; letter-spacing: 2.5px; }
+  .hero h1 { font-size: 38px; line-height: 40px; letter-spacing: 2px; margin: 0; }
+  .hero .hero-lead { font-size: 17px; line-height: 25px; margin-bottom: 20px; }
   .hero .btns { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; width: 100%; }
-  .hero .btns .btn { min-height: 46px; padding: 12px 8px; font-size: 12px; letter-spacing: .4px; white-space: normal; text-align: center; }
-  .hero .contagem { margin-top: 16px; padding-top: 12px; }
-  .hero .contagem strong { font-size: 22px; }
+  .hero .btns .btn { min-height: 46px; padding: 10px 8px; letter-spacing: 1.6px; white-space: normal; text-align: center; }
+  .hero .contagem { margin-top: 18px; padding-top: 12px; }
+  .hero .contagem strong { font-size: 24px; }
 }
+@media (max-width: 400px) { .btn { white-space: normal; text-align: center; padding-left: 16px; padding-right: 16px; letter-spacing: 1.8px; } .resultado { padding-left: 20px; padding-right: 20px; } .resumo dd { font-size: 16px; } .resumo .forte dd { font-size: 22px; } }
+@media (max-width: 359px) { .hero h1 { font-size: 32px; line-height: 35px; } .hero .btns .btn { letter-spacing: 1px; } }
 
-/* Seções */
-section { padding: 64px 0; }
-@media (min-width: 720px) { section { padding: 96px 0; } }
+/* Seções: muito respiro */
+section { padding: 80px 0; }
+@media (min-width: 720px) { section { padding: 120px 0; } }
 .marrom { background: var(--marrom); color: var(--canvas); }
 .marrom .overline { color: var(--gold-soft); }
 .marrom .h2 { color: var(--canvas); }
-.creme { background: var(--cream); }
-.pag { border-top: 2px solid var(--gold); }
-
-/* Faixa de datas */
-.datas { display: grid; grid-template-columns: 1fr; border-top: 2px solid var(--gold); }
-@media (min-width: 720px) { .datas { grid-template-columns: repeat(3, 1fr); } }
-.data { padding: 24px 0; border-bottom: 1px solid var(--gold-soft); }
-@media (min-width: 720px) { .data { padding: 32px 24px 32px 0; border-bottom: 0; } .data + .data { padding-left: 24px; border-left: 1px solid var(--gold-soft); } }
-.data .overline { margin-bottom: 8px; }
-.data b { display: block; font: 600 22px/30px var(--sans); color: var(--marrom); }
-.data span { color: var(--muted); }
-
-/* Programação */
-.prog { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--gold); }
-.prog li { position: relative; padding: 0 0 32px 28px; }
-.prog li:last-child { padding-bottom: 0; }
-.prog li::before { content: ""; position: absolute; left: -5px; top: 4px; width: 9px; height: 9px; background: var(--gold); transform: rotate(45deg); }
-.prog .quando { font: 700 12px/16px var(--sans); letter-spacing: 1.3px; text-transform: uppercase; color: var(--gold); }
-.prog h3 { font: italic 400 22px/28px var(--serif); color: var(--marrom); margin: 4px 0 4px; }
-.prog p { margin: 0; color: var(--muted); max-width: 520px; }
-.prog .destaque { display: inline-block; margin-top: 8px; padding: 6px 12px; border: 1px solid var(--gold); background: var(--cream); color: var(--marrom); font: 600 14px/20px var(--sans); }
-.dois { display: grid; gap: 48px; }
-@media (min-width: 900px) { .dois { grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; } }
-
-/* Local */
-.local-foto { border-radius: 22px; overflow: hidden; border: 1px solid var(--gold-soft); }
-.local-foto img { width: 100%; aspect-ratio: 1197 / 714; object-fit: cover; }
-.legenda { font: 400 12px/16px var(--sans); letter-spacing: 1.3px; text-transform: uppercase; color: var(--gold-soft); margin-top: 12px; }
 .marrom .lead { color: rgba(255,255,255,.92); }
-.aviso { border-left: 2px solid var(--gold-soft); padding: 4px 0 4px 16px; margin: 0 0 32px; color: rgba(255,255,255,.88); }
+.marrom .filete { background: var(--gold-soft); }
+.creme { background: var(--cream); }
 
-/* Cartões informativos */
-.cards { display: grid; gap: 16px; grid-template-columns: 1fr; }
-@media (min-width: 720px) { .cards { grid-template-columns: repeat(2, 1fr); gap: 24px; } .card-combinados { grid-column: 1 / -1; } }
+/* Faixa de datas, como a barra de reserva: logo abaixo da foto, três colunas com filetes */
+.faixa { padding: 0; border-bottom: 1px solid var(--hairline); }
+.datas { display: grid; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .datas { grid-template-columns: repeat(3, 1fr); } }
+.data { padding: 32px 0; text-align: center; border-top: 1px solid var(--hairline); }
+.data:first-child { border-top: 0; }
+@media (min-width: 720px) { .data { padding: 44px 24px 48px; border-top: 0; } .data + .data { border-left: 1px solid var(--hairline); } }
+.data .overline { margin-bottom: 12px; }
+.data b { display: block; font: 300 30px/36px var(--sans); color: var(--marrom); letter-spacing: .5px; }
+.data span { display: block; margin-top: 6px; font: 400 16px/24px var(--serif); color: var(--muted); }
+
+/* Programação: linhas com filete, hora à esquerda */
+.prog { list-style: none; margin: 56px 0 0; padding: 0; border-top: 1px solid var(--hairline); }
+.prog li { display: grid; gap: 6px 40px; padding: 28px 0; border-bottom: 1px solid var(--hairline); }
+@media (min-width: 720px) { .prog li { grid-template-columns: 260px 1fr; padding: 36px 0; } }
+.prog .quando { font: 600 11px/18px var(--sans); letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); padding-top: 6px; }
+.prog h3 { font: 400 28px/32px var(--display); color: var(--marrom); margin: 0 0 6px; }
+.prog li:nth-child(even) h3 { font-style: italic; }
+.prog p { margin: 0; color: var(--muted); }
+.prog .destaque { display: inline-block; margin-top: 12px; padding: 8px 14px; border: 1px solid var(--gold); color: var(--marrom); font: 600 10px/13px var(--sans); letter-spacing: 2px; text-transform: uppercase; }
+
+/* Local: foto sangrando de um lado, texto do outro */
+.local { padding: 0; }
+.local-grid { display: grid; }
+@media (min-width: 900px) { .local-grid { grid-template-columns: 7fr 5fr; align-items: stretch; } }
+.local-foto { margin: 0; position: relative; background: #000; }
+.local-foto img { width: 100%; height: 100%; aspect-ratio: 1197 / 714; object-fit: cover; }
+@media (min-width: 900px) { .local-foto img { position: absolute; inset: 0; aspect-ratio: auto; } .local-foto { min-height: 440px; } }
+.legenda { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 16px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6)); font: 500 10px/14px var(--sans); letter-spacing: 2.5px; text-transform: uppercase; color: var(--canvas); text-align: center; }
+.local-texto { padding: 72px var(--gutter); display: flex; flex-direction: column; justify-content: center; }
+@media (min-width: 900px) { .local-texto { padding: 80px 56px; } }
+.local-texto > * { max-width: 520px; }
+.aviso { border-left: 1px solid var(--gold-soft); padding: 2px 0 2px 20px; margin: 0 0 40px; color: rgba(255,255,255,.88); font-style: italic; }
+
+/* Cartões: brancos, 0px, filete fino, 30/25/50 */
+.cards { display: grid; gap: 20px; grid-template-columns: 1fr; margin-top: 56px; text-align: left; }
+@media (min-width: 720px) { .cards { grid-template-columns: repeat(2, 1fr); } .card-combinados { grid-column: 1 / -1; } }
 @media (min-width: 1000px) { .cards { grid-template-columns: repeat(3, 1fr); } .card-combinados { grid-column: auto; } }
 .card-cardapio { grid-column: 1 / -1; }
-.menu { display: grid; gap: 28px; margin: 8px 0 28px; }
-@media (min-width: 720px) { .menu { grid-template-columns: repeat(2, 1fr); gap: 32px 48px; } }
-@media (min-width: 1000px) { .menu { grid-template-columns: repeat(4, 1fr); } }
-.menu-tit { font: italic 400 20px/26px var(--serif); color: var(--gold); margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--gold-soft); }
-.lista .obs { color: #6b6b6b; }
-.card .aviso-bebida { font: 400 16px/24px var(--sans); background: var(--cream); border-left: 3px solid var(--marrom); padding: 12px 16px; margin: 0 0 16px; }
-.aviso-bebida b { color: var(--marrom); }
-.card { border: 1px solid var(--gold-soft); border-top: 3px solid var(--gold); border-radius: 22px; padding: 32px 24px; background: var(--canvas); }
-@media (min-width: 720px) { .card { padding: 32px; } }
-.card .num { font: 600 13px/16px var(--sans); letter-spacing: 1.3px; color: var(--gold); margin: 0 0 8px; }
-.card h3 { font: 700 22px/28px var(--serif); color: var(--marrom); margin: 0 0 16px; }
-.card p { font: 400 17px/26px var(--serif); margin: 0 0 12px; }
+.card { border: 1px solid var(--hairline); border-radius: 0; padding: 32px 26px 44px; background: var(--canvas); }
+@media (min-width: 720px) { .card { padding: 40px 36px 52px; } }
+.card .num { font: 500 11px/14px var(--sans); letter-spacing: 3px; color: var(--gold); margin: 0 0 20px; }
+.card h3 { font: 400 30px/34px var(--display); color: var(--marrom); margin: 0 0 20px; }
+.card p { margin: 0 0 12px; }
 .card p:last-child { margin-bottom: 0; }
 .lista { list-style: none; margin: 0; padding: 0; }
-.lista li { padding: 10px 0 10px 24px; border-top: 1px solid #efe7d8; position: relative; font: 400 16px/24px var(--sans); }
+.lista li { padding: 11px 0; border-top: 1px solid var(--hairline); font: 400 17px/25px var(--serif); }
 .lista li:first-child { border-top: 0; padding-top: 0; }
-.lista li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
-.lista li:first-child::before { top: 9px; }
+.lista .obs { color: var(--muted); font-style: italic; }
+.menu { display: grid; gap: 36px; margin: 8px 0 36px; }
+@media (min-width: 720px) { .menu { grid-template-columns: repeat(2, 1fr); gap: 40px 48px; } }
+@media (min-width: 1000px) { .menu { grid-template-columns: repeat(4, 1fr); } }
+.menu-tit { font: 600 11px/14px var(--sans); letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--gold); }
+.card .aviso-bebida { border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); padding: 16px 0; margin: 0 0 16px; }
+.aviso-bebida b { font: 700 11px/14px var(--sans); letter-spacing: 2.5px; text-transform: uppercase; color: var(--marrom); margin-right: 8px; }
 
-/* Pagamento */
-.cota { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 24px 0; border-top: 1px solid var(--gold-soft); border-bottom: 1px solid var(--gold-soft); margin: 0 0 32px; }
-.cota .valor { font: 600 40px/1 var(--sans); letter-spacing: -.5px; }
-@media (min-width: 720px) { .cota .valor { font-size: 60px; } }
-.parcela .parte-valor { display: block; font: 400 15px/22px var(--sans); color: #fff; margin-top: 2px; }
-.cota .por { font: 600 12px/16px var(--sans); letter-spacing: 1.3px; text-transform: uppercase; color: var(--gold-soft); }
-.parcelas { display: grid; gap: 16px; margin: 0 0 32px; }
-@media (min-width: 720px) { .parcelas { grid-template-columns: 1fr 1fr; } }
-.parcela { border: 1px solid var(--gold-soft); padding: 24px; }
-.parcela .overline { margin-bottom: 8px; }
-.parcela b { display: block; font: 400 22px/28px var(--serif-display); margin-bottom: 4px; }
-.parcela span { color: rgba(255,255,255,.82); }
-.pix { border: 2px solid var(--gold-soft); background: var(--marrom-escuro); padding: 24px; }
-@media (min-width: 720px) { .pix { padding: 32px; } }
-.pix-chave { font: 400 22px/30px var(--serif); word-break: break-all; margin: 4px 0 4px; }
-.pix-nome { color: rgba(255,255,255,.8); margin: 0 0 24px; }
-.pix .overline { margin-bottom: 4px; }
+/* Pagamento: faixa marrom escura */
+.pag { background: var(--marrom-escuro); }
+.pag-grid { display: grid; gap: 56px; }
+@media (min-width: 960px) { .pag-grid { grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; } }
+.cota { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; padding: 0 0 28px; border-bottom: 1px solid rgba(216,201,166,.45); margin: 0 0 32px; }
+.cota .valor { font: 200 56px/1 var(--sans); letter-spacing: -1px; }
+@media (min-width: 720px) { .cota .valor { font-size: 72px; } }
+.cota .por { font: 600 11px/14px var(--sans); letter-spacing: 3px; text-transform: uppercase; color: var(--gold-soft); }
+.parcelas { display: grid; gap: 1px; margin: 0 0 32px; background: rgba(216,201,166,.45); border: 1px solid rgba(216,201,166,.45); }
+@media (min-width: 560px) { .parcelas { grid-template-columns: 1fr 1fr; } }
+.parcela { background: var(--marrom-escuro); padding: 28px 24px 32px; }
+.parcela .overline { margin-bottom: 14px; }
+.parcela b { display: block; font: 400 26px/30px var(--display); margin-bottom: 8px; }
+.parcela .parte-valor { display: block; font: 300 17px/24px var(--sans); color: var(--canvas); margin-top: 6px; letter-spacing: .3px; }
+.parcela span { color: rgba(255,255,255,.8); font-size: 16px; line-height: 24px; }
+.pix { border: 1px solid rgba(216,201,166,.45); background: var(--marrom); padding: 28px 24px; }
+@media (min-width: 720px) { .pix { padding: 36px 40px 40px; } }
+.pix .overline { margin-bottom: 8px; }
+.pix-chave { font: 300 22px/30px var(--sans); letter-spacing: .3px; overflow-wrap: anywhere; margin: 0 0 6px; }
+.pix-nome { color: rgba(255,255,255,.82); margin: 0 0 28px; font-size: 16px; }
 
-/* Formulário */
-.form { display: grid; gap: 24px; max-width: 720px; }
-.campo label, .campo .rotulo { display: block; font: 500 14px/20px var(--sans); margin-bottom: 8px; }
-.campo .dica { font-size: 13px; color: var(--light); font-weight: 400; }
-.campo input, .campo textarea, .campo select { width: 100%; font: 400 16px/24px var(--sans); color: var(--ink); background: var(--canvas); border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; padding: 10px 0; outline: none; }
-.campo textarea { resize: vertical; min-height: 72px; }
-.campo input:focus, .campo textarea:focus, .campo select:focus { border-bottom-color: var(--gold); box-shadow: 0 1px 0 var(--gold); }
-.campo.erro input { border-bottom-color: var(--error); }
-.linha { display: grid; gap: 24px; }
+/* Formulário: campos com filete fino, 0px */
+.form { display: grid; gap: 28px; max-width: 720px; margin: 56px auto 0; text-align: left; }
+.form .form { margin: 0; }
+.campo label, .campo .rotulo { display: block; font: 600 11px/14px var(--sans); letter-spacing: 2.5px; text-transform: uppercase; color: var(--marrom); margin-bottom: 10px; }
+.campo .dica { font-weight: 400; color: var(--muted); letter-spacing: 1.5px; margin-left: 6px; }
+.campo input, .campo textarea { width: 100%; font: 400 18px/24px var(--serif); color: var(--ink); background: var(--canvas); border: 1px solid var(--gold-soft); border-radius: 0; padding: 12px 18px; min-height: 50px; outline: none; transition: border-color .2s; }
+.campo input::placeholder, .campo textarea::placeholder { color: #a3968a; }
+.campo textarea { resize: vertical; min-height: 96px; }
+.campo input:focus, .campo textarea:focus { border-color: var(--marrom); }
+.campo.erro input { border-color: var(--error); }
+.linha { display: grid; gap: 28px; }
 @media (min-width: 720px) { .linha { grid-template-columns: 1fr 1fr; } }
-.opcoes { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--marrom); }
+.opcoes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border: 1px solid var(--marrom); }
 .opcoes label { margin: 0; position: relative; }
-.opcoes input { position: absolute; opacity: 0; pointer-events: none; }
-.opcoes span { display: flex; align-items: center; justify-content: center; min-height: 53px; padding: 8px; text-align: center; font: 700 13px/16px var(--sans); letter-spacing: .6px; text-transform: uppercase; cursor: pointer; color: var(--marrom); border-left: 1px solid var(--marrom); transition: background .15s, color .15s; }
+.opcoes input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.opcoes span { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 8px 4px; text-align: center; font: 700 11px/14px var(--sans); letter-spacing: 2px; text-transform: uppercase; cursor: pointer; color: var(--marrom); border-left: 1px solid var(--marrom); transition: background .2s, color .2s; }
 .opcoes label:first-child span { border-left: 0; }
 .opcoes input:checked + span { background: var(--marrom); color: var(--canvas); }
-.opcoes input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: -4px; }
+.opcoes input:focus-visible + span { outline: 1px solid var(--gold); outline-offset: -5px; }
 .contador { display: inline-flex; border: 1px solid var(--marrom); }
-.contador button { width: 53px; height: 53px; border: 0; background: var(--canvas); font: 400 24px/1 var(--sans); cursor: pointer; color: var(--marrom); }
+.contador button { width: 50px; height: 50px; border: 0; background: var(--canvas); font: 300 24px/1 var(--sans); cursor: pointer; color: var(--marrom); }
 .contador button:hover { background: var(--cream); }
-.contador output { min-width: 64px; display: flex; align-items: center; justify-content: center; font: 500 20px/1 var(--sans); border-left: 1px solid var(--marrom); border-right: 1px solid var(--marrom); color: var(--marrom); }
-.total-previo { font: 400 18px/27px var(--serif); padding: 16px 20px; background: var(--cream); border-left: 3px solid var(--gold); }
-.total-previo b { font-weight: 600; font-family: var(--sans); font-size: 20px; color: var(--marrom); }
+.contador output { min-width: 64px; display: flex; align-items: center; justify-content: center; font: 300 22px/1 var(--sans); border-left: 1px solid var(--marrom); border-right: 1px solid var(--marrom); color: var(--marrom); }
+.total-previo { padding: 18px 22px; border: 1px solid var(--hairline); border-left: 2px solid var(--gold); background: var(--cream); overflow-wrap: anywhere; }
+.total-previo b { font: 500 20px/1 var(--sans); color: var(--marrom); }
 .msg-erro { color: var(--error); font: 500 14px/20px var(--sans); margin: 0; }
 .so-vai[hidden] { display: none; }
+.enviar-linha { display: flex; justify-content: center; }
+@media (max-width: 559px) { .enviar-linha .btns { width: 100%; } }
 
 /* Resultado */
-.resultado { max-width: 720px; border: 1px solid var(--gold-soft); border-top: 4px solid var(--marrom); padding: 32px 24px; }
-@media (min-width: 720px) { .resultado { padding: 48px; } }
-.resultado h3 { font: 700 26px/32px var(--serif); color: var(--marrom); margin: 0 0 16px; }
-.resumo { margin: 24px 0; border-top: 2px solid var(--gold); }
-.resumo div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #efe7d8; }
-.resumo dt { color: var(--muted); }
-.resumo dd { margin: 0; text-align: right; font-weight: 500; }
-.resumo .forte dd { font: 600 22px/30px var(--sans); color: var(--marrom); }
-.link-editar { background: none; border: 0; padding: 0; font: 600 14px/20px var(--sans); color: var(--marrom); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.copiado { font: 500 13px/16px var(--sans); color: var(--gold); min-height: 16px; margin: 8px 0 0; }
+.resultado { max-width: 720px; margin: 56px auto 0; border: 1px solid var(--hairline); border-top: 2px solid var(--marrom); padding: 36px 24px 44px; text-align: left; }
+@media (min-width: 720px) { .resultado { padding: 52px 56px 56px; } }
+.resultado h3 { font: 300 38px/42px var(--display); color: var(--marrom); margin: 0 0 16px; }
+.resultado .pix-chave { color: var(--ink); }
+.resumo { margin: 28px 0; border-top: 1px solid var(--gold); }
+.resumo div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--hairline); }
+.resumo dt { color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
+.resumo dd { margin: 0; text-align: right; font: 400 17px/24px var(--sans); white-space: nowrap; }
+.resumo .forte dt { font: 700 11px/14px var(--sans); letter-spacing: 2.5px; text-transform: uppercase; color: var(--marrom); }
+.resumo .forte dd { font: 300 26px/30px var(--sans); color: var(--marrom); }
+.link-editar { background: none; border: 0; padding: 0; font: 600 11px/14px var(--sans); letter-spacing: 2.5px; text-transform: uppercase; color: var(--marrom); text-decoration: underline; text-underline-offset: 6px; cursor: pointer; }
+.copiado { font: 500 12px/16px var(--sans); letter-spacing: 1px; color: var(--gold); min-height: 16px; margin: 10px 0 0; }
+.pag .copiado { color: var(--gold-soft); }
 
-/* Rodapé */
-footer { background: var(--marrom-escuro); color: var(--canvas); border-top: 2px solid var(--gold); padding: 48px 0 calc(48px + env(safe-area-inset-bottom)); }
-footer .marca { color: var(--canvas); font-size: 22px; }
-footer .marca small { color: var(--gold-soft); margin-top: 6px; }
-footer .wrap { display: grid; gap: 24px; }
-@media (min-width: 720px) { footer .wrap { grid-template-columns: 1fr auto; align-items: end; } }
-footer p { margin: 0; font: 400 12px/18px var(--sans); letter-spacing: 1.3px; text-transform: uppercase; color: rgba(255,255,255,.7); }
-footer a { color: var(--canvas); }
+/* Rodapé: marrom escuro, rótulos pequenos */
+footer { background: var(--marrom-escuro); color: var(--canvas); border-top: 1px solid rgba(216,201,166,.35); padding: 60px var(--gutter) calc(60px + env(safe-area-inset-bottom)); text-align: center; }
+footer .marca { color: var(--canvas); font-size: 24px; line-height: 30px; display: inline-block; white-space: normal; }
+@media (max-width: 400px) { footer .marca { font-size: 20px; line-height: 26px; letter-spacing: 2px; } }
+footer .marca small { color: var(--gold-soft); margin-top: 10px; line-height: 16px; white-space: normal; }
+footer .filete { margin: 28px auto; background: var(--gold-soft); }
+footer p { margin: 0; font: 400 10px/18px var(--sans); letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,.72); }
+footer a { color: var(--canvas); text-underline-offset: 4px; }
 
 [hidden] { display: none !important; }
-section[id], [id="t-conf"] { scroll-margin-top: 80px; }
+section[id], [id="t-conf"] { scroll-margin-top: 72px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="losango" viewBox="0 0 10 10"><path d="M5 0 10 5 5 10 0 5Z" fill="currentColor"/></symbol>
-  <symbol id="i-copiar" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-  <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copiar" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
 </svg>
 
 <header class="nav">
@@ -290,21 +317,24 @@ section[id], [id="t-conf"] { scroll-margin-top: 80px; }
   <div class="hero">
     <picture><source media="(max-width: 719px)" srcset="fazenda-celular.jpg"><img src="fazenda.jpg" alt="Sede da Fazenda Karfan ao pôr do sol: casa de dois andares com telhado de telha e varanda" fetchpriority="high"></picture>
     <div class="wrap">
-      <p class="overline">31 dez 2026 — 02 jan 2027</p>
-      <h1>Réveillon dos Amigos <span class="ano">2027</span></h1>
-      <p class="hero-lead">Duas noites na Fazenda Karfan para virar o ano juntos. Você é nosso convidado.</p>
-      <div class="btns">
-        <a class="btn btn--light" href="#confirmar">Confirmar presença</a>
-        <a class="btn btn--outline-light" href="#local">Como chegar</a>
+      <div class="hero-topo">
+        <p class="overline">31 dez 2026 — 02 jan 2027</p>
+        <h1>Réveillon dos Amigos <span class="ano">2027</span></h1>
       </div>
-      <div class="contagem" id="contagem" hidden><strong id="dias">–</strong><span id="dias-rotulo">dias para a virada</span></div>
+      <div class="hero-base">
+        <p class="hero-lead">Duas noites na Fazenda Karfan para virar o ano juntos. Você é nosso convidado.</p>
+        <div class="btns">
+          <a class="btn btn--light" href="#confirmar">Confirmar presença</a>
+          <a class="btn btn--outline-light" href="#local">Como chegar</a>
+        </div>
+        <div class="contagem" id="contagem" hidden><strong id="dias">–</strong><span id="dias-rotulo">dias para a virada</span></div>
+      </div>
     </div>
   </div>
 
-  <section aria-labelledby="t-quando">
+  <section class="faixa" aria-labelledby="t-quando">
+    <h2 class="sr" id="t-quando">Quando e onde</h2>
     <div class="wrap">
-      <p class="overline">O essencial</p>
-      <h2 class="h2" id="t-quando">Quando e onde</h2>
       <div class="datas">
         <div class="data"><p class="overline">Chegada</p><b>31/12 · 15h</b><span>Quinta-feira. Todos até no máximo 18h.</span></div>
         <div class="data"><p class="overline">Festa</p><b>31/12 · 22h</b><span>Início da festa da virada.</span></div>
@@ -313,67 +343,81 @@ section[id], [id="t-conf"] { scroll-margin-top: 80px; }
     </div>
   </section>
 
-  <section id="programacao" aria-labelledby="t-prog" style="padding-top:0">
-    <div class="wrap dois">
-      <div>
+  <section id="programacao" aria-labelledby="t-prog">
+    <div class="wrap">
+      <div class="centro">
         <p class="overline">Programação</p>
         <h2 class="h2 it" id="t-prog">Três dias, uma virada</h2>
+        <hr class="filete">
         <p class="lead">Chegue cedo, se acomode e aproveite a fazenda antes do pôr do sol. A festa começa às 22h.</p>
       </div>
-      <ol class="prog">
+      <ol class="prog estreito" style="max-width:960px">
         <li>
           <span class="quando">Qui · 31 dez · a partir das 15h</span>
-          <h3>Chegada</h3>
-          <p>Recepção na sede, acomodação e fim de tarde na fazenda.</p>
-          <span class="destaque">Chegue até as 18h, no máximo</span>
+          <div>
+            <h3>Chegada</h3>
+            <p>Recepção na sede, acomodação e fim de tarde na fazenda.</p>
+            <span class="destaque">Chegue até as 18h, no máximo</span>
+          </div>
         </li>
         <li>
           <span class="quando">Qui · 31 dez · 22h</span>
-          <h3>Início da festa</h3>
-          <p>Música, brinde e contagem regressiva.</p>
+          <div>
+            <h3>Início da festa</h3>
+            <p>Música, brinde e contagem regressiva.</p>
+          </div>
         </li>
         <li>
           <span class="quando">Sex · 01 jan · 0h</span>
-          <h3>A virada</h3>
-          <p>Bem-vindo, 2027.</p>
+          <div>
+            <h3>A virada</h3>
+            <p>Bem-vindo, 2027.</p>
+          </div>
         </li>
         <li>
           <span class="quando">Sex · 01 jan</span>
-          <h3>Dia livre</h3>
-          <p>Descanso, beira d'água e a turma reunida.</p>
+          <div>
+            <h3>Dia livre</h3>
+            <p>Descanso, beira d'água e a turma reunida.</p>
+          </div>
         </li>
         <li>
           <span class="quando">Sáb · 02 jan · 15h</span>
-          <h3>Saída</h3>
-          <p>Despedida e volta para casa.</p>
+          <div>
+            <h3>Saída</h3>
+            <p>Despedida e volta para casa.</p>
+          </div>
         </li>
       </ol>
     </div>
   </section>
 
-  <section id="local" class="marrom" aria-labelledby="t-local">
-    <div class="wrap dois">
-      <div>
+  <section id="local" class="marrom local" aria-labelledby="t-local">
+    <div class="local-grid">
+      <figure class="local-foto">
+        <img src="aerea.jpg" alt="Vista aérea da Fazenda Karfan: a sede entre árvores, à margem da represa" loading="lazy">
+        <figcaption class="legenda">Vista aérea · a sede entre as árvores, na margem</figcaption>
+      </figure>
+      <div class="local-texto">
         <p class="overline">Local</p>
         <h2 class="h2" id="t-local">Fazenda Karfan</h2>
+        <hr class="filete">
         <p class="lead">A sede fica à beira d'água, cercada de árvores. Use o link abaixo no Google Maps ou no Waze para chegar.</p>
         <p class="aviso">Chegue com a luz do dia: a chegada vai até as 18h, no máximo, para ninguém pegar estrada rural no escuro.</p>
         <div class="btns">
           <a class="btn btn--light" href="https://maps.app.goo.gl/9iHKU3QaQhp4ryuK7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-mapa"/></svg>Abrir no mapa</a>
         </div>
       </div>
-      <figure style="margin:0">
-        <div class="local-foto"><img src="aerea.jpg" alt="Vista aérea da Fazenda Karfan: a sede entre árvores, à margem da represa" loading="lazy"></div>
-        <figcaption class="legenda">Vista aérea · a sede entre as árvores, na margem</figcaption>
-      </figure>
     </div>
   </section>
 
   <section id="informacoes" class="creme" aria-labelledby="t-info">
     <div class="wrap">
-      <div class="ornament"><svg aria-hidden="true"><use href="#losango"/></svg></div>
-      <p class="overline">Informações</p>
-      <h2 class="h2 it" id="t-info">Para aproveitar sem preocupação</h2>
+      <div class="centro">
+        <p class="overline">Informações</p>
+        <h2 class="h2 it" id="t-info">Para aproveitar sem preocupação</h2>
+        <hr class="filete">
+      </div>
       <div class="cards">
         <article class="card">
           <p class="num">01</p>
@@ -448,11 +492,12 @@ section[id], [id="t-conf"] { scroll-margin-top: 80px; }
   </section>
 
   <section id="pagamento" class="marrom pag" aria-labelledby="t-pag">
-    <div class="wrap dois">
+    <div class="wrap pag-grid">
       <div>
         <p class="overline">Cota e pagamento</p>
         <h2 class="h2" id="t-pag">Como pagar</h2>
-        <p class="lead" style="color:rgba(255,255,255,.9)">O valor é por pessoa e cobre a organização da festa. Pague em duas partes pelo Pix e mande o comprovante no WhatsApp.</p>
+        <hr class="filete">
+        <p class="lead">O valor é por pessoa e cobre a organização da festa. Pague em duas partes pelo Pix e mande o comprovante no WhatsApp.</p>
       </div>
       <div>
         <div class="cota"><span class="valor" id="cota-valor">R$ –</span><span class="por">por pessoa</span></div>
@@ -476,10 +521,12 @@ section[id], [id="t-conf"] { scroll-margin-top: 80px; }
 
   <section id="confirmar" aria-labelledby="t-conf">
     <div class="wrap">
-      <div class="ornament"><svg aria-hidden="true"><use href="#losango"/></svg></div>
-      <p class="overline">Confirmação de presença</p>
-      <h2 class="h2 it" id="t-conf">Você vem?</h2>
-      <p class="lead">Responda até 15/12. Se mudar de ideia, é só responder de novo com o mesmo WhatsApp que a gente atualiza.</p>
+      <div class="centro">
+        <p class="overline">Confirmação de presença</p>
+        <h2 class="h2 it" id="t-conf">Você vem?</h2>
+        <hr class="filete">
+        <p class="lead">Responda até 15/12. Se mudar de ideia, é só responder de novo com o mesmo WhatsApp que a gente atualiza.</p>
+      </div>
 
       <form class="form" id="form" novalidate>
         <div class="linha">
@@ -530,7 +577,7 @@ section[id], [id="t-conf"] { scroll-margin-top: 80px; }
         </div>
 
         <p class="msg-erro" id="erro" role="alert" hidden></p>
-        <div class="btns"><button class="btn" type="submit" id="enviar">Enviar resposta</button></div>
+        <div class="enviar-linha"><div class="btns"><button class="btn" type="submit" id="enviar">Enviar resposta</button></div></div>
       </form>
 
       <div class="resultado" id="resultado" hidden tabindex="-1" aria-live="polite"></div>
@@ -539,10 +586,9 @@ section[id], [id="t-conf"] { scroll-margin-top: 80px; }
 </main>
 
 <footer>
-  <div class="wrap">
-    <span class="marca">Réveillon dos Amigos<small>31.12.2026 — 02.01.2027 · Fazenda Karfan</small></span>
-    <p>Dúvidas? <a href="https://wa.me/5564992332760" target="_blank" rel="noopener">WhatsApp (64) 99233-2760</a></p>
-  </div>
+  <span class="marca">Réveillon dos Amigos<small>31.12.2026 — 02.01.2027 · Fazenda Karfan</small></span>
+  <hr class="filete">
+  <p>Dúvidas? <a href="https://wa.me/5564992332760" target="_blank" rel="noopener">WhatsApp (64) 99233-2760</a></p>
 </footer>
 
 <script src="../js/config.js"></script>
