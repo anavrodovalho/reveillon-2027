@@ -186,16 +186,29 @@ section { padding: 80px 0; }
 @media (min-width: 900px) { .local-foto img { position: absolute; inset: 0; aspect-ratio: auto; } .local-foto { min-height: 440px; } }
 .legenda { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 16px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6)); font: 500 10px/14px var(--sans); letter-spacing: 2.5px; text-transform: uppercase; color: var(--canvas); text-align: center; }
 .local-texto { padding: 72px var(--gutter); display: flex; flex-direction: column; justify-content: center; }
-@media (min-width: 900px) { .local-texto { padding: 80px 56px 80px max(var(--gutter), calc((100vw - 1200px) / 2 + var(--gutter))); } }
-.local-texto > * { max-width: 520px; }
+@media (min-width: 900px) { .local-texto { padding: 88px 64px; align-items: center; } }
+.local-conteudo { width: 100%; max-width: 560px; }
 .aviso { border-left: 1px solid var(--gold-soft); padding: 2px 0 2px 20px; margin: 0 0 40px; color: rgba(255,255,255,.88); font: 400 15px/24px var(--sans); }
 
 /* Cartões: brancos, 0px, filete fino, 30/25/50 */
-.cards { display: grid; gap: 20px; grid-template-columns: 1fr; margin-top: 56px; text-align: left; }
-@media (min-width: 720px) { .cards { grid-template-columns: repeat(2, 1fr); } .card-combinados { grid-column: 1 / -1; } }
-@media (min-width: 1000px) { .cards { grid-template-columns: repeat(3, 1fr); } .card-combinados { grid-column: auto; } }
-.card-cardapio { grid-column: 1 / -1; }
-.card { border: 1px solid var(--hairline); border-radius: 0; padding: 32px 26px 44px; background: var(--canvas); }
+/* Carrossel de informações: desliza para o lado (dedo, trackpad ou setas); o próximo cartão aparece pela metade */
+.carrossel { margin-top: 56px; text-align: left; }
+.cards { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; overscroll-behavior-x: contain; align-items: flex-start; overflow-y: hidden; transition: height .35s ease; }
+.cards::-webkit-scrollbar { display: none; }
+.cards:focus-visible { outline: 1px solid var(--gold); outline-offset: 6px; }
+.cards > .card { flex: 0 0 86%; scroll-snap-align: start; min-width: 0; }
+@media (min-width: 720px) { .cards > .card { flex-basis: calc((100% - 20px) / 2.15); } .cards > .card-cardapio { flex-basis: 88%; } }
+@media (min-width: 1000px) { .cards > .card { flex-basis: calc((100% - 40px) / 3.2); } .cards > .card-cardapio { flex-basis: 760px; } }
+.carrossel-ctrl { display: flex; align-items: center; gap: 24px; margin-top: 32px; }
+.carrossel-barra { flex: 1; height: 1px; background: var(--hairline); position: relative; }
+.carrossel-barra i { position: absolute; left: 0; top: -1px; height: 3px; background: var(--gold); width: 25%; transition: transform .35s ease; }
+.carrossel-num { font: 500 11px/14px var(--sans); letter-spacing: 3px; color: var(--marrom); white-space: nowrap; }
+.carrossel-btns { display: flex; gap: 8px; }
+.seta { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--marrom); border-radius: 0; background: transparent; color: var(--marrom); cursor: pointer; font: 300 20px/1 var(--sans); transition: background .2s, color .2s, opacity .2s; }
+.seta:hover:not(:disabled) { background: var(--marrom); color: var(--canvas); }
+.seta:disabled { opacity: .3; cursor: default; }
+.seta svg { width: 18px; height: 18px; }
+.card { border: 1px solid var(--hairline); scroll-margin-top: 100px; border-radius: 0; padding: 32px 26px 44px; background: var(--canvas); }
 @media (min-width: 720px) { .card { padding: 40px 36px 52px; } }
 .card .num { font: 500 11px/14px var(--sans); letter-spacing: 3px; color: var(--gold); margin: 0 0 20px; }
 .card h3 { font: 700 30px/34px var(--display); color: var(--marrom); margin: 0 0 20px; }
@@ -207,7 +220,7 @@ section { padding: 80px 0; }
 .lista .obs { color: var(--muted); font-style: italic; }
 .menu { display: grid; gap: 36px; margin: 8px 0 36px; }
 @media (min-width: 720px) { .menu { grid-template-columns: repeat(2, 1fr); gap: 40px 48px; } }
-@media (min-width: 1000px) { .menu { grid-template-columns: repeat(4, 1fr); } }
+
 .menu-tit { font: 600 11px/14px var(--sans); letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin: 0 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--gold); }
 .card .aviso-bebida { border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); padding: 16px 0; margin: 0 0 16px; }
 .aviso-bebida b { font: 700 11px/14px var(--sans); letter-spacing: 2.5px; text-transform: uppercase; color: var(--marrom); margin-right: 8px; }
@@ -395,6 +408,7 @@ section[id], [id="t-conf"] { scroll-margin-top: 72px; }
   <section id="local" class="marrom local" aria-labelledby="t-local">
     <div class="local-grid">
       <div class="local-texto">
+        <div class="local-conteudo">
         <p class="overline">Local</p>
         <h2 class="h2" id="t-local">Fazenda Karfan</h2>
         <hr class="filete">
@@ -402,6 +416,7 @@ section[id], [id="t-conf"] { scroll-margin-top: 72px; }
         <p class="aviso">Chegue com a luz do dia: a chegada vai até as 18h, no máximo, para ninguém pegar estrada rural no escuro.</p>
         <div class="btns">
           <a class="btn btn--light" href="https://maps.app.goo.gl/9iHKU3QaQhp4ryuK7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-mapa"/></svg>Abrir no mapa</a>
+        </div>
         </div>
       </div>
       <figure class="local-foto">
@@ -418,7 +433,8 @@ section[id], [id="t-conf"] { scroll-margin-top: 72px; }
         <h2 class="h2 it" id="t-info">Para aproveitar sem preocupação</h2>
         <hr class="filete">
       </div>
-      <div class="cards">
+      <div class="carrossel" role="region" aria-roledescription="carrossel" aria-label="Informações">
+      <div class="cards" id="cards" tabindex="0">
         <article class="card">
           <p class="num">01</p>
           <h3>Hospedagem</h3>
@@ -487,6 +503,15 @@ section[id], [id="t-conf"] { scroll-margin-top: 72px; }
           <p class="aviso-bebida"><b>Bebidas alcoólicas:</b> cada um leva a sua.</p>
           <p>Tem alguma restrição alimentar? Conte para a gente na confirmação.</p>
         </article>
+      </div>
+      <div class="carrossel-ctrl">
+        <span class="carrossel-num" id="car-num" aria-live="polite">01 / 04</span>
+        <div class="carrossel-barra" aria-hidden="true"><i id="car-barra"></i></div>
+        <div class="carrossel-btns">
+          <button class="seta" type="button" id="car-ant" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <button class="seta" type="button" id="car-prox" aria-label="Próximo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        </div>
+      </div>
       </div>
     </div>
   </section>
@@ -797,6 +822,49 @@ section[id], [id="t-conf"] { scroll-margin-top: 72px; }
   }
 
   atualizarPrevia();
+})();
+/* Carrossel de informações */
+(function () {
+  var trilho = document.getElementById("cards"); if (!trilho) return;
+  var itens = Array.prototype.slice.call(trilho.children);
+  var num = document.getElementById("car-num"), barra = document.getElementById("car-barra");
+  var ant = document.getElementById("car-ant"), prox = document.getElementById("car-prox");
+  var total = itens.length, pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  function atual() {
+    var x = trilho.scrollLeft, melhor = 0, d = Infinity;
+    itens.forEach(function (el, i) { var dd = Math.abs(el.offsetLeft - trilho.offsetLeft - x); if (dd < d) { d = dd; melhor = i; } });
+    if (x + trilho.clientWidth >= trilho.scrollWidth - 4) melhor = total - 1;
+    return melhor;
+  }
+  /* Altura: os cartões curtos ficam do mesmo tamanho; o carrossel acompanha o(s) cartão(ões) à mostra */
+  function alturas() {
+    var curtos = itens.filter(function (el) { return !el.classList.contains("card-cardapio"); });
+    curtos.forEach(function (el) { el.style.minHeight = ""; });
+    var h = Math.max.apply(null, curtos.map(function (el) { return el.offsetHeight; }));
+    curtos.forEach(function (el) { el.style.minHeight = h + "px"; });
+  }
+  function ajustaAltura() {
+    var r = trilho.getBoundingClientRect(), h = 0;
+    itens.forEach(function (el) { var b = el.getBoundingClientRect(); var vis = Math.min(b.right, r.right) - Math.max(b.left, r.left); if (vis >= b.width * 0.5) h = Math.max(h, el.offsetHeight); });
+    if (h) trilho.style.height = (h + 2) + "px";
+  }
+  function atualiza() {
+    ajustaAltura();
+    var i = atual();
+    num.textContent = pad(i + 1) + " / " + pad(total);
+    barra.style.width = (100 / total) + "%";
+    barra.style.transform = "translateX(" + (i * 100) + "%)";
+    ant.disabled = trilho.scrollLeft <= 4;
+    prox.disabled = trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 4;
+  }
+  var alvo = null;
+  function vai(i) { i = Math.max(0, Math.min(total - 1, i)); alvo = i; trilho.scrollTo({ left: itens[i].offsetLeft - trilho.offsetLeft, behavior: "smooth" }); }
+  ant.addEventListener("click", function () { vai((alvo !== null ? alvo : atual()) - 1); });
+  prox.addEventListener("click", function () { vai((alvo !== null ? alvo : atual()) + 1); });
+  var t; trilho.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(function () { alvo = null; atualiza(); }, 120); }, { passive: true });
+  window.addEventListener("resize", function () { trilho.style.height = ""; alturas(); atualiza(); });
+  alturas(); atualiza();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { trilho.style.height = ""; alturas(); atualiza(); });
 })();
 </script>
 </body>
