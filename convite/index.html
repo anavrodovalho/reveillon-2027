@@ -180,13 +180,13 @@ section { padding: 80px 0; }
 /* Local: foto sangrando de um lado, texto do outro */
 .local { padding: 0; }
 .local-grid { display: grid; }
-@media (min-width: 900px) { .local-grid { grid-template-columns: 7fr 5fr; align-items: stretch; } }
+@media (min-width: 900px) { .local-grid { grid-template-columns: 5fr 7fr; align-items: stretch; } }
 .local-foto { margin: 0; position: relative; background: #000; }
 .local-foto img { width: 100%; height: 100%; aspect-ratio: 1197 / 714; object-fit: cover; }
 @media (min-width: 900px) { .local-foto img { position: absolute; inset: 0; aspect-ratio: auto; } .local-foto { min-height: 440px; } }
 .legenda { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 16px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6)); font: 500 10px/14px var(--sans); letter-spacing: 2.5px; text-transform: uppercase; color: var(--canvas); text-align: center; }
 .local-texto { padding: 72px var(--gutter); display: flex; flex-direction: column; justify-content: center; }
-@media (min-width: 900px) { .local-texto { padding: 80px 56px; } }
+@media (min-width: 900px) { .local-texto { padding: 80px 56px 80px max(var(--gutter), calc((100vw - 1200px) / 2 + var(--gutter))); } }
 .local-texto > * { max-width: 520px; }
 .aviso { border-left: 1px solid var(--gold-soft); padding: 2px 0 2px 20px; margin: 0 0 40px; color: rgba(255,255,255,.88); font: 400 15px/24px var(--sans); }
 
@@ -394,10 +394,6 @@ section[id], [id="t-conf"] { scroll-margin-top: 72px; }
 
   <section id="local" class="marrom local" aria-labelledby="t-local">
     <div class="local-grid">
-      <figure class="local-foto">
-        <img src="aerea.jpg" alt="Vista aérea da Fazenda Karfan: a sede entre árvores, à margem da represa" loading="lazy">
-        <figcaption class="legenda">Vista aérea · a sede entre as árvores, na margem</figcaption>
-      </figure>
       <div class="local-texto">
         <p class="overline">Local</p>
         <h2 class="h2" id="t-local">Fazenda Karfan</h2>
@@ -408,6 +404,10 @@ section[id], [id="t-conf"] { scroll-margin-top: 72px; }
           <a class="btn btn--light" href="https://maps.app.goo.gl/9iHKU3QaQhp4ryuK7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-mapa"/></svg>Abrir no mapa</a>
         </div>
       </div>
+      <figure class="local-foto">
+        <img src="aerea.jpg" alt="Vista aérea da Fazenda Karfan: a sede entre árvores, à margem da represa" loading="lazy">
+        <figcaption class="legenda">Vista aérea · a sede entre as árvores, na margem</figcaption>
+      </figure>
     </div>
   </section>
 
